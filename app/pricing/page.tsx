@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/sections/PageHero";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbList, faqPageJsonLd } from "@/lib/schema";
 import { industryProjectCostAnswer } from "@/lib/industryPricing";
@@ -80,10 +80,12 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Pricing"
-        title="Clear scope. Practical pricing. No mystery project."
-        body="What actually drives the cost of an automation, integration or software project, and the shapes a project with 23Labs can take."
+        title="Clear scope and practical pricing, no mystery project"
+        highlight="no mystery project"
+        description="What actually drives the cost of an automation, integration or software project, and the shapes a project with 23Labs can take."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
       />
 
       <section className="sec no-top">
@@ -133,15 +135,11 @@ export default function PricingPage() {
 
       <FaqAccordion items={faqs} idPrefix="faq-pricing" heading="Pricing questions" />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>Ready for a practical estimate?</h2>
-          <p>Tell us what you&apos;re trying to solve and which systems are involved. We&apos;ll scope it and come back with a proposal.</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">Request a project estimate</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Ready for a practical estimate?"
+        highlight="practical estimate"
+        body="Tell us what you're trying to solve and which systems are involved. We'll scope it and come back with a proposal."
+      />
 
       <JsonLd
         data={{

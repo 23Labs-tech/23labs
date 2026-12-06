@@ -2,12 +2,25 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RelatedArticles } from "@/components/blog/RelatedArticles";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Highlighted } from "@/components/ui/Highlight";
 import { JsonLd } from "@/components/site/JsonLd";
 import { blogAuthor, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
 import { breadcrumbList, organizationId } from "@/lib/schema";
 import { getBaseUrl } from "@/lib/site";
+
+/**
+ * Blog post titles aren't individually hand-curated for a highlight
+ * phrase (39 posts) - this picks the title's last 2-4 words as the one
+ * approved blue phrase, consistently and deterministically, per the
+ * highlight rule in DESIGN_SYSTEM.md.
+ */
+function articleHighlight(title: string): string {
+  const words = title.replace(/[?.!]+$/, "").split(" ").filter(Boolean);
+  const count = words.length >= 8 ? 4 : words.length >= 5 ? 3 : Math.min(2, words.length);
+  return words.slice(-count).join(" ");
+}
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -58,7 +71,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="blog-post">
         <header className="article-hero">
           <div className="container narrow">
-            <h1>{post.title}</h1>
+            <h1>
+              <Highlighted text={post.title} phrase={articleHighlight(post.title)} />
+            </h1>
             <p className="article-subheading">{post.description}</p>
             <div className="article-meta">
               <time dateTime={post.date}>{formattedDate}</time>
@@ -99,7 +114,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </article>
       <RelatedArticles posts={relatedPosts} />
-      <FinalCta />
+      <ClosingCta
+        title="Want to talk about your own project?"
+        highlight="your own project"
+        body="Tell us where the friction is and we'll show you a practical path forward, no obligation."
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

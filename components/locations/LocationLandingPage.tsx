@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { PracticalByDesign } from "@/components/sections/PracticalByDesign";
 import { ServiceCardsGrid } from "@/components/sections/ServiceCardsGrid";
@@ -28,31 +28,14 @@ const locationServiceCards = serviceLandingPages.map((service) => ({
 
 function LocationHero({ location }: { location: LocationPage }) {
   return (
-    <header className="svc-hero">
-      <div className="hero-wide svc-hero-in">
-        <div className="reveal in svc-hero-copy">
-          <div className="hero-badge">{location.heroEyebrow}</div>
-          <h1>{location.heroTitle}</h1>
-          <p className="lead">{location.heroLead}</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">
-              Start a conversation
-            </ButtonLink>
-            <ButtonLink href="#what-we-do" variant="secondary">
-              See what we do
-            </ButtonLink>
-          </div>
-        </div>
-        <div className="reveal in svc-hero-media">
-          <Image
-            src={location.image.src}
-            alt={location.image.alt}
-            fill
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-        </div>
-      </div>
-    </header>
+    <DetailPageHero
+      eyebrow={location.heroEyebrow}
+      title={location.heroTitle}
+      highlight={`${location.city} businesses`}
+      description={location.heroLead}
+      primaryCta={{ label: "Book a workflow review", href: "/workflow-review" }}
+      secondaryCta={{ label: "See what we do", href: "#what-we-do" }}
+    />
   );
 }
 
@@ -159,25 +142,25 @@ function LocationFAQ({ location }: { location: LocationPage }) {
 
 function LocationCTA({ location }: { location: LocationPage }) {
   return (
-    <section className="sec">
-      <div className="wrap cta-band reveal">
-        <h2>Have something worth fixing in {location.city}?</h2>
-        <p>Bring the workflow, system or process that is creating friction. We will help you work out the most practical next step.</p>
-        <div className="hero-actions">
-          <ButtonLink href="/contact">
-            Start a conversation
-          </ButtonLink>
+    <>
+      <section className="sec no-top">
+        <div className="wrap">
+          <div className="svc-checklist reveal">
+            {locationCtaExpect.map((item) => (
+              <div className="svc-check" key={item}>
+                <CheckIcon />
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="svc-checklist reveal" style={{ marginTop: 28 }}>
-          {locationCtaExpect.map((item) => (
-            <div className="svc-check" key={item}>
-              <CheckIcon />
-              {item}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+      <ClosingCta
+        title={`Have something worth fixing in ${location.city}?`}
+        highlight={location.city}
+        body="Bring the workflow, system or process that is creating friction. We will help you work out the most practical next step."
+      />
+    </>
   );
 }
 

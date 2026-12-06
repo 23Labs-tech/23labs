@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/sections/PageHero";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbList, faqPageJsonLd } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
@@ -72,10 +72,12 @@ const faqs = [
 export default function PartnersPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Partners"
-        title="Better delivery together, without adding unnecessary overhead."
-        body="23Labs supports automation and custom builds for your clients, with you keeping the client relationship where that's agreed."
+        title="Better delivery together, without adding unnecessary overhead"
+        highlight="unnecessary overhead"
+        description="23Labs supports automation and custom builds for your clients, with you keeping the client relationship where that's agreed."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
       />
 
       <section className="sec no-top">
@@ -129,15 +131,11 @@ export default function PartnersPage() {
 
       <FaqAccordion items={faqs} idPrefix="faq-partners" heading="Partnership questions" />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>Want to explore working together?</h2>
-          <p>Tell us about your clients and where automation or custom software keeps coming up.</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">Explore a partnership</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Want to explore working together?"
+        highlight="working together"
+        body="Tell us about your clients and where automation or custom software keeps coming up."
+      />
 
       <JsonLd
         data={{

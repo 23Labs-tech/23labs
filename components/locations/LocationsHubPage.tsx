@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/schema";
@@ -16,16 +17,13 @@ const newZealandCard = {
 export function LocationsHubPage() {
   return (
     <>
-      <header className="page-hero industry-hero">
-        <div className="hero-wide reveal in">
-          <div className="hero-badge">{locationsHub.hero.eyebrow}</div>
-          <h1>
-            {locationsHub.hero.title}
-            <span className="em">{locationsHub.hero.highlight}</span>
-          </h1>
-          <p className="lead">{locationsHub.hero.lead}</p>
-        </div>
-      </header>
+      <DetailPageHero
+        eyebrow={locationsHub.hero.eyebrow}
+        title={`${locationsHub.hero.title}${locationsHub.hero.highlight}`}
+        highlight={locationsHub.hero.highlight}
+        description={locationsHub.hero.lead}
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
+      />
 
       <section className="sec no-top">
         <div className="wrap">

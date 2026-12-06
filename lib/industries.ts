@@ -56,19 +56,17 @@ export type IndustryPage = {
   workflows?: {
     eyebrow: string;
     title: string;
-    highlight: string;
     paragraphs?: CopyBlock[];
     items: { title: string; paragraphs: CopyBlock[] }[];
   };
   proof?: {
     eyebrow: string;
     title: string;
-    highlight: string;
     paragraphs: CopyBlock[];
     links?: { href: string; label: string; body: string }[];
   };
   faq?: { question: string; answer: string }[];
-  cta: { title: string; body: string; label?: string };
+  cta: { title: string; highlight: string; body: string; label?: string };
 };
 
 export const industryLinks = [
@@ -154,8 +152,8 @@ export const industryOverview = {
     "Software, automation and integrations for transport and logistics, recruitment, professional services and other service businesses in Australia and NZ.",
   hero: {
     eyebrow: "Industries",
-    title: "Built around your operations, not a generic template.",
-    highlight: "",
+    title: "Built around your operations, not a template",
+    highlight: "your operations",
     lead:
       "Every industry has its own messy workflows, admin bottlenecks and disconnected systems. We build practical software and automation solutions that fit the way your business actually works.",
     lead2:
@@ -163,8 +161,7 @@ export const industryOverview = {
   },
   fix: {
     eyebrow: "What we fix",
-    title: "What 23Labs Helps ",
-    highlight: "You Fix",
+    title: "What 23Labs helps you fix",
     body:
       "Most growing businesses do not have a software problem. They have an operations problem. The work gets done, but too much of it relies on manual follow-ups, spreadsheets, inboxes, disconnected platforms and staff remembering what needs to happen next. We help fix that by building systems around your real workflows.",
     items: [
@@ -182,9 +179,7 @@ export const industryOverview = {
   },
   approach: {
     eyebrow: "Our approach",
-    title: "We start with the ",
-    highlight: "problem",
-    after: ", not the technology",
+    title: "We start with the problem, not the technology",
     paragraphs: [
       "Before anything is built, we look at how your business currently works, where your team is losing time, and what processes are slowing down growth.",
       "From there, we design practical systems that either improve what you already use or replace manual work with something cleaner, faster and easier to manage.",
@@ -223,8 +218,7 @@ export const industryOverview = {
   },
   why: {
     eyebrow: "Why 23Labs",
-    title: "Why Businesses ",
-    highlight: "Choose 23Labs",
+    title: "Why businesses choose 23Labs",
     paragraphs: [
       "Because we focus on outcomes, not hype. The goal is not to add more software to your business. The goal is to make your business easier to run.",
       "We help you reduce admin, respond faster, improve visibility, create better client experiences and give your team more time to focus on higher-value work.",
@@ -290,8 +284,8 @@ export const industryPages: IndustryPage[] = [
       "23Labs helps construction businesses reduce admin, manage documentation, automate follow-ups and connect the systems a job already runs through.",
     hero: {
       eyebrow: "Industries / Construction",
-      title: "Keep construction projects moving when the paperwork piles up.",
-      highlight: "",
+      title: "Keep construction projects moving when the paperwork piles up",
+      highlight: "the paperwork piles up",
       subheading: "Projects and compliance that stay on track without extra admin.",
       lead:
         "Automate repetitive admin, connect disconnected project systems and build software around the way your sites actually run.",
@@ -353,8 +347,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of the ",
-      highlight: "quote-to-job handoff",
+      title: "An example of the quote-to-job handoff",
       paragraphs: [
         "This is a typical pattern we build for construction businesses, not a description of a specific client project.",
       ],
@@ -453,7 +446,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book a construction discovery call",
+      title: "Ready to simplify your construction workflow?",
+      highlight: "construction workflow",
       body:
         "Tell us how quotes, documents and job updates currently move through your business and we'll show you where automation can save your team the most time.",
       label: "Discuss a construction workflow",
@@ -471,8 +465,8 @@ export const industryPages: IndustryPage[] = [
       "23Labs helps allied health clinics reduce admin, simplify scheduling and connect practice systems with custom software, workflow automation and integrations.",
     hero: {
       eyebrow: "Industries / Allied Health",
-      title: "Less administration for practice teams. More time for patient care.",
-      highlight: "",
+      title: "Less administration for practice teams, more time for patient care",
+      highlight: "patient care",
       subheading: "Clinics that run on less admin and steadier scheduling.",
       lead:
         "Automate repetitive admin, simplify scheduling and connect the systems your clinic team already uses.",
@@ -534,8 +528,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of the ",
-      highlight: "booking-to-appointment handoff",
+      title: "An example of the booking-to-appointment handoff",
       paragraphs: [
         "This is a typical pattern we build for allied health clinics, not a description of a specific client project. We scope every step to what the practice management system and the clinic's privacy obligations actually allow.",
       ],
@@ -634,7 +627,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book an allied health discovery call",
+      title: "Ready to simplify your allied health workflow?",
+      highlight: "allied health workflow",
       body:
         "Tell us how bookings, intake and patient communication currently work and we'll show you where automation can save your team time.",
       label: "Discuss a practice workflow",
@@ -649,8 +643,8 @@ export const industryPages: IndustryPage[] = [
       "Automate enquiries, maintenance requests and tenant updates for agencies and property managers, and connect the systems the office already uses.",
     hero: {
       eyebrow: "Industries / Real Estate",
-      title: "From property enquiry to the right person, without the chasing.",
-      highlight: "",
+      title: "From property enquiry to the right person, without the chasing",
+      highlight: "without the chasing",
       subheading: "Enquiries and maintenance requests that follow up themselves.",
       lead:
         "Automate repetitive admin, respond to enquiries faster and connect the systems your agency already relies on.",
@@ -712,8 +706,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of ",
-      highlight: "maintenance request handling",
+      title: "An example of maintenance request handling",
       paragraphs: [
         "This is a typical pattern we build for agencies and property managers, not a description of a specific client project. Our published proof below covers the enquiry-to-property-record work in detail.",
       ],
@@ -779,8 +772,7 @@ export const industryPages: IndustryPage[] = [
     },
     proof: {
       eyebrow: "Proof",
-      title: "Published proof: ",
-      highlight: "an Australian real estate office",
+      title: "Published proof: an Australian real estate office",
       paragraphs: [
         [
           { text: "One Australian real estate office needed enquiries to reach the right person and the right property record without someone remembering the next step. " },
@@ -825,7 +817,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book a real estate discovery call",
+      title: "Ready to simplify your real estate workflow?",
+      highlight: "real estate workflow",
       body:
         "Tell us how enquiries, inspections and maintenance currently move through your business and we'll show you where automation can help.",
       label: "Discuss a property workflow",
@@ -840,8 +833,8 @@ export const industryPages: IndustryPage[] = [
       "Automate enquiries, quotes, scheduling and job updates for trades and field service teams, and connect the systems the crew already uses each day.",
     hero: {
       eyebrow: "Industries / Trades & Field Services",
-      title: "More jobs completed. Less time chasing the paperwork.",
-      highlight: "",
+      title: "More jobs completed, with less time chasing the paperwork",
+      highlight: "chasing the paperwork",
       subheading: "Jobs that move from quote to invoice without the paperwork trailing behind.",
       lead:
         "Respond to leads faster, reduce admin and build software around the way your jobs actually get done.",
@@ -903,8 +896,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of the ",
-      highlight: "quote-to-invoice handoff",
+      title: "An example of the quote-to-invoice handoff",
       paragraphs: [
         "This is a typical pattern we build for trades and field service businesses, not a description of a specific client project.",
       ],
@@ -1003,7 +995,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book a trades & field services discovery call",
+      title: "Ready to simplify your trades workflow?",
+      highlight: "trades workflow",
       body:
         "Tell us how leads, quotes and jobs currently move through your business and we'll show you where automation can save your team time.",
       label: "Discuss your job workflow",
@@ -1018,8 +1011,8 @@ export const industryPages: IndustryPage[] = [
       "23Labs helps manufacturing and fabrication businesses connect quoting, production, purchasing and accounting, and automate the admin around the job.",
     hero: {
       eyebrow: "Industries / Manufacturing & Fabrication",
-      title: "Less chasing across the workshop. Clearer production workflows.",
-      highlight: "",
+      title: "Less chasing across the workshop, with clearer production workflows",
+      highlight: "clearer production workflows",
       subheading: "Jobs that move from quote to production without the paper trail going missing.",
       lead:
         "Automate repetitive admin, connect disconnected production and accounting systems, and build software around the way your workshop actually runs.",
@@ -1078,8 +1071,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of the ",
-      highlight: "quote-to-production handoff",
+      title: "An example of the quote-to-production handoff",
       paragraphs: [
         "This is a typical pattern we build for manufacturing and fabrication businesses. We don't yet have a published case study in this sector, so treat this as an illustration of how we approach the problem, not a delivered result.",
       ],
@@ -1173,7 +1165,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book a manufacturing discovery call",
+      title: "Ready to simplify your manufacturing workflow?",
+      highlight: "manufacturing workflow",
       body:
         "Tell us how quotes, production and purchasing currently move through your business and we'll show you where automation can save your team the most time.",
       label: "Discuss your production workflow",
@@ -1188,8 +1181,8 @@ export const industryPages: IndustryPage[] = [
       "23Labs helps property maintenance managers and contractors connect request intake, job assignment, completion evidence and invoicing.",
     hero: {
       eyebrow: "Industries / Property Maintenance",
-      title: "Keep maintenance jobs moving without constant follow-up.",
-      highlight: "",
+      title: "Keep maintenance jobs moving without constant follow-up",
+      highlight: "constant follow-up",
       subheading: "For maintenance managers and contractors, not property sales.",
       lead:
         "Automate repetitive admin, connect the systems your maintenance team already uses, and keep jobs moving from request to completion without someone chasing every step.",
@@ -1248,8 +1241,7 @@ export const industryPages: IndustryPage[] = [
     },
     workflows: {
       eyebrow: "Typical workflows",
-      title: "An example of the ",
-      highlight: "request-to-invoice flow",
+      title: "An example of the request-to-invoice flow",
       paragraphs: [
         "This is a typical pattern we build for maintenance managers and contractors. We don't yet have a published case study in this sector, so treat this as an illustration of how we approach the problem, not a delivered result.",
       ],
@@ -1343,7 +1335,8 @@ export const industryPages: IndustryPage[] = [
       },
     ],
     cta: {
-      title: "Book a property maintenance discovery call",
+      title: "Ready to simplify your maintenance workflow?",
+      highlight: "maintenance workflow",
       body:
         "Tell us how requests, contractors and invoicing currently move through your business and we'll show you where automation can save your team time.",
       label: "Discuss a maintenance workflow",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { CaseStudy } from "@/lib/caseStudies";
 
 type RelatedSuccessStoriesProps = {
@@ -12,18 +13,10 @@ export function RelatedSuccessStories({ caseStudies }: RelatedSuccessStoriesProp
   return (
     <section className="home-sec">
       <div className="wrap home-wrap">
-        <div className="home-sec-head reveal">
-          <div className="home-sec-head-row">
-            <h2>More success stories</h2>
-            <Link href="/work" className="text-link">
-              View all success stories
-            </Link>
-          </div>
-          <p className="lead">
-            See how we&apos;ve helped businesses simplify operations, connect systems and reduce manual
-            work.
-          </p>
-        </div>
+        <SectionHeading
+          title="More success stories"
+          body="See how we've helped businesses simplify operations, connect systems and reduce manual work."
+        />
         <div className="home-cell-grid cols-3 related-content-grid reveal">
           {caseStudies.map((item) => (
             <Link href={`/case-studies/${item.slug}`} className="home-cell home-work-cell" key={item.slug}>
@@ -44,6 +37,11 @@ export function RelatedSuccessStories({ caseStudies }: RelatedSuccessStoriesProp
             </Link>
           ))}
         </div>
+        <p className="home-view-all reveal">
+          <Link href="/work" className="text-link">
+            View all case studies
+          </Link>
+        </p>
       </div>
     </section>
   );

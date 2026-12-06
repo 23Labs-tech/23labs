@@ -20,8 +20,8 @@ export const transportIndustryPage = {
     "Transport and logistics automation for quoting, job allocation, dispatch, proof of delivery and TMS to accounting integration in Australia and New Zealand.",
   hero: {
     eyebrow: "Industries / Transport & Logistics",
-    title: "Keep freight moving without the admin getting in the way.",
-    highlight: "",
+    title: "Keep freight moving without the admin getting in the way",
+    highlight: "getting in the way",
     subheading: "One job record, from the quote through to the invoice.",
     lead:
       "Move a job from the quote to allocation, proof of delivery and the invoice without typing it again, and connect the TMS with accounting.",
@@ -105,8 +105,7 @@ export const transportIndustryPage = {
   },
   workflows: {
     eyebrow: "Typical workflows",
-    title: "The job, from quote ",
-    highlight: "to invoice",
+    title: "The job, from quote to invoice",
     paragraphs: [
       "These are the workflows 23Labs builds around a transport job, from the quote through to the invoice.",
     ],
@@ -151,8 +150,7 @@ export const transportIndustryPage = {
   },
   proof: {
     eyebrow: "The pattern",
-    title: "Quote, dispatch, prove, ",
-    highlight: "then invoice",
+    title: "Quote, dispatch, prove, then invoice",
     paragraphs: [
       "A rate request becomes a quote. The job is allocated and dispatched from one list. Proof of delivery is filed against that job. The completed charge moves into accounting, so the transport system and the accounts share the job.",
       [
@@ -249,6 +247,7 @@ export const transportIndustryPage = {
   ],
   cta: {
     title: "Talk to us about the job cycle",
+    highlight: "the job cycle",
     body: "Show us how one job moves from the quote to the allocation, the proof of delivery and the invoice. We will tell you which handoffs can be connected and which should stay with a person.",
     label: "Discuss your transport workflow",
   },
@@ -263,8 +262,8 @@ export const recruitmentIndustryPage = {
     "Recruitment automation for candidate and job intake, ATS to job board and website sync, onboarding and reporting. For agencies in Australia and New Zealand.",
   hero: {
     eyebrow: "Industries / Recruitment",
-    title: "Less admin between your ATS, job boards and recruitment team.",
-    highlight: "",
+    title: "Less admin between your ATS, job boards and recruitment team",
+    highlight: "recruitment team",
     subheading: "Candidate and job data that moves with the role, not around it.",
     lead:
       "Bring candidate and job intake into the ATS, keep the job board and the website in step with it, and take the repeated admin out of onboarding and reporting.",
@@ -346,8 +345,7 @@ export const recruitmentIndustryPage = {
   },
   workflows: {
     eyebrow: "The workflow",
-    title: "Four parts of a ",
-    highlight: "recruitment desk",
+    title: "Four parts of a recruitment desk",
     paragraphs: [
       "Only the publishing sync is something we have written up as a case study. Intake, onboarding and reporting are workflows we build around an ATS or CRM. They are not extra claims about the Huntress project.",
     ],
@@ -395,8 +393,7 @@ export const recruitmentIndustryPage = {
   },
   proof: {
     eyebrow: "Proof",
-    title: "Published proof: ",
-    highlight: "Huntress Recruitment",
+    title: "Published proof: Huntress Recruitment",
     paragraphs: [
       [
         { text: "Huntress Recruitment is a New Zealand recruitment business. " },
@@ -503,6 +500,7 @@ export const recruitmentIndustryPage = {
   ],
   cta: {
     title: "Talk to us about the recruitment workflow",
+    highlight: "recruitment workflow",
     body: "Show us how a vacancy moves from the client to the ATS, the job board and the website, and where someone is still copying it. We will tell you what can be connected and what should stay manual.",
     label: "Discuss your recruitment workflow",
   },
@@ -517,8 +515,8 @@ export const professionalServicesIndustryPage = {
     "Professional services automation for client onboarding, proposals, project setup and reporting. For firms working across Australia and New Zealand.",
   hero: {
     eyebrow: "Industries / Professional Services",
-    title: "Spend more time serving clients, less time moving information.",
-    highlight: "",
+    title: "Spend more time serving clients, less time moving information",
+    highlight: "moving information",
     subheading: "Client work that moves from proposal to delivery without retyping it.",
     lead:
       "Take a client from the proposal to onboarding, project setup and reporting without copying the same details into the next system.",
@@ -600,8 +598,7 @@ export const professionalServicesIndustryPage = {
   },
   workflows: {
     eyebrow: "The client lifecycle",
-    title: "From the proposal ",
-    highlight: "to the report",
+    title: "From the proposal to the report",
     paragraphs: [
       "Onboarding and project setup are the CorIT Tech work. Proposals and reporting are described as workflows we build, not as extra deliverables on that project.",
     ],
@@ -653,8 +650,7 @@ export const professionalServicesIndustryPage = {
   },
   proof: {
     eyebrow: "Proof",
-    title: "Published proof: ",
-    highlight: "CorIT Tech",
+    title: "Published proof: CorIT Tech",
     paragraphs: [
       [
         { text: "CorIT Tech is an IT services and technology business. " },
@@ -761,6 +757,7 @@ export const professionalServicesIndustryPage = {
   ],
   cta: {
     title: "Talk to us about the client handoff",
+    highlight: "the client handoff",
     body: "Show us what happens between a signed proposal and the first project task, and where the same client details are typed in again. We will look at that path before suggesting any new software.",
     label: "Discuss an admin bottleneck",
   },

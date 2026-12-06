@@ -18,6 +18,8 @@ export type SolutionPage = {
   hero: {
     eyebrow: string;
     title: string;
+    /** Exact substring of `title` rendered as the one approved blue phrase. */
+    highlight: string;
     lead: string;
     image: { src: string; alt: string };
   };
@@ -34,7 +36,7 @@ export type SolutionPage = {
   serviceSlugs: string[];
   industryHrefs?: string[];
   faqs: { question: string; answer: string }[];
-  cta: { title: string; body: string; label: string };
+  cta: { title: string; highlight: string; body: string; label: string };
 };
 
 const coritProof = {
@@ -69,6 +71,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Data entry",
       title: "Reduce manual data entry",
+      highlight: "manual data entry",
       lead:
         "Capture information once and let it flow to every system that needs it. Fewer mistakes, less copy and paste, and your team back on the work that needs a person.",
       image: { src: "/site-images/photos/workers-system-monitors.png", alt: "Two people reviewing system data across multiple monitors" },
@@ -114,7 +117,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "Where should we start?", answer: "With the task done most often, not the one that annoys people most. Frequency is where the time goes, so that is where the saving is easiest to see." },
       { question: "How do we know it is saving time?", answer: "Measure minutes per item and items per week before the change, then again after. We agree that measure with you at the start." },
     ],
-    cta: { title: "Tell us what gets typed twice", body: "Name the systems and the details being retyped. We will tell you whether a connection or an automation is the simpler fix.", label: "Talk to us about your data entry" },
+    cta: { title: "Tell us what gets typed twice", highlight: "gets typed twice", body: "Name the systems and the details being retyped. We will tell you whether a connection or an automation is the simpler fix.", label: "Talk to us about your data entry" },
   },
   {
     slug: "automate-quoting",
@@ -126,6 +129,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Quoting",
       title: "Automate quotes and proposals",
+      highlight: "quotes and proposals",
       lead:
         "Turn a request into an accurate, consistent quote faster, with pricing pulled from one place, approvals routed automatically and follow-ups that do not rely on memory.",
       image: { src: "/site-images/photos/notes-planning-desk.png", alt: "A person planning workflow notes at a desk" },
@@ -169,7 +173,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "Can accepted quotes become jobs automatically?", answer: "Yes. Acceptance can create the job, notify the team and update the customer record, so nothing is retyped." },
       { question: "How long does it take to set up?", answer: "A focused quoting workflow is often weeks, not months. We scope it after mapping how your quotes are built today." },
     ],
-    cta: { title: "Show us how a quote gets built today", body: "Walk us through one recent quote. We will show you which steps can be automated first.", label: "Talk to us about quoting" },
+    cta: { title: "Show us how a quote gets built today", highlight: "gets built today", body: "Walk us through one recent quote. We will show you which steps can be automated first.", label: "Talk to us about quoting" },
   },
   {
     slug: "lead-response-automation",
@@ -181,6 +185,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Lead response",
       title: "Respond to every lead faster",
+      highlight: "every lead faster",
       lead:
         "Every enquiry gets an instant, useful reply, lands in the right record and reaches the right person, so you stop losing work to whoever answered first.",
       image: { src: "/site-images/photos/team-dashboard-presentation.png", alt: "A team reviewing a performance dashboard during a meeting" },
@@ -225,7 +230,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "Which enquiry sources can you connect?", answer: "Website forms, email inboxes and many portals and booking tools, where they provide a way to send data. We confirm each source during scoping." },
       { question: "Do we need a new CRM?", answer: "No. We usually work with the CRM you have. If you do not have one, we can recommend a simple option." },
     ],
-    cta: { title: "Find out where your leads are waiting", body: "Tell us where enquiries come in today. We will map the fastest path from enquiry to reply.", label: "Talk to us about lead response" },
+    cta: { title: "Find out where your leads are waiting", highlight: "leads are waiting", body: "Tell us where enquiries come in today. We will map the fastest path from enquiry to reply.", label: "Talk to us about lead response" },
   },
   {
     slug: "client-onboarding-automation",
@@ -237,6 +242,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Onboarding",
       title: "Automate client onboarding",
+      highlight: "client onboarding",
       lead:
         "When a deal is won, the client record, project, tasks and welcome steps set themselves up, so delivery starts on time and nothing is retyped.",
       image: { src: "/site-images/photos/team-standup-tablet.png", alt: "A team member presenting project updates to colleagues" },
@@ -281,7 +287,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "What if every client is slightly different?", answer: "We automate the common steps and leave room for variations, with a person reviewing anything unusual." },
       { question: "How much time does it save?", answer: "It depends on volume and how many tools are involved. CorIT reported more than 10 hours of admin saved per month on its onboarding workflow." },
     ],
-    cta: { title: "Show us what happens after a deal is won", body: "Walk us through your current onboarding steps. We will show you which ones can run on their own.", label: "Talk to us about onboarding" },
+    cta: { title: "Show us what happens after a deal is won", highlight: "a deal is won", body: "Walk us through your current onboarding steps. We will show you which ones can run on their own.", label: "Talk to us about onboarding" },
   },
   {
     slug: "replace-spreadsheets",
@@ -293,6 +299,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Spreadsheets",
       title: "Replace spreadsheet processes",
+      highlight: "spreadsheet processes",
       lead:
         "When a workbook is running a core part of the business, it is time for a system that is reliable, shared and does not break when someone edits the wrong cell.",
       image: { src: "/site-images/photos/dashboard-laptop-review.png", alt: "A person reviewing a software dashboard on a laptop" },
@@ -335,7 +342,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "How do you move our data across?", answer: "We clean and migrate the existing data, then check results against the original sheet before switching over." },
       { question: "What does it cost?", answer: "Custom software and automation projects typically start from A$2,500. The final price depends on what the spreadsheet does and how many systems are involved." },
     ],
-    cta: { title: "Send us the spreadsheet your business depends on", body: "Tell us what it does and who uses it. We will tell you the simplest way to replace it.", label: "Talk to us about your spreadsheet" },
+    cta: { title: "Send us the spreadsheet your business depends on", highlight: "your business depends on", body: "Tell us what it does and who uses it. We will tell you the simplest way to replace it.", label: "Talk to us about your spreadsheet" },
   },
   {
     slug: "connect-crm-and-accounting",
@@ -347,6 +354,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / CRM and accounting",
       title: "Connect your CRM and accounting",
+      highlight: "CRM and accounting",
       lead:
         "Customers, jobs and invoices move between sales and finance automatically, so both teams work from the same numbers.",
       image: { src: "/site-images/photos/connected-tools-overlay.png", alt: "Business tools connected through an automation hub" },
@@ -389,7 +397,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "What happens if the sync fails?", answer: "We build in error handling and alerts, so a failed record is flagged to a person rather than silently lost." },
       { question: "Can this work for New Zealand businesses?", answer: "Yes. We work remotely with businesses across Australia and New Zealand." },
     ],
-    cta: { title: "Tell us which systems need to talk", body: "Name your CRM and accounting system. We will tell you what a reliable connection looks like.", label: "Talk to us about integration" },
+    cta: { title: "Tell us which systems need to talk", highlight: "need to talk", body: "Name your CRM and accounting system. We will tell you what a reliable connection looks like.", label: "Talk to us about integration" },
   },
   {
     slug: "ai-document-processing",
@@ -400,7 +408,8 @@ export const solutionPages: SolutionPage[] = [
       "Use AI to read invoices, forms, PDFs and emails and turn them into structured data, with human review where it matters. Built by 23Labs for Australian and NZ businesses.",
     hero: {
       eyebrow: "Solutions / Documents",
-      title: "Stop retyping information from every document.",
+      title: "Stop retyping information from every document",
+      highlight: "every document",
       lead:
         "AI reads the invoices, forms, PDFs and emails your team processes by hand, extracts the details and sends them to the right system, with a person checking anything uncertain.",
       image: { src: "/site-images/photos/ai-analytics-overlay.png", alt: "AI analytics interface over business data" },
@@ -443,7 +452,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "Do we still need people involved?", answer: "Yes, for review of uncertain results and any decision that needs judgement. The aim is to remove the retyping, not the oversight." },
       { question: "What about privacy obligations?", answer: "Documents often contain personal information. We design the workflow to limit what is stored and where, and to support your privacy obligations." },
     ],
-    cta: { title: "Send us a few sample documents", body: "Share the documents your team processes most. We will show you what AI can reliably extract.", label: "Discuss document automation" },
+    cta: { title: "Send us a few sample documents", highlight: "sample documents", body: "Share the documents your team processes most. We will show you what AI can reliably extract.", label: "Discuss document automation" },
   },
   {
     slug: "ai-governance",
@@ -454,7 +463,8 @@ export const solutionPages: SolutionPage[] = [
       "Use AI and automation safely. 23Labs builds AI agents and automations with clear limits, least-privilege access, audit logs and human approval, for businesses in Australia and NZ.",
     hero: {
       eyebrow: "Solutions / AI governance",
-      title: "Use AI with the right controls in place.",
+      title: "Use AI with the right controls in place",
+      highlight: "the right controls",
       lead:
         "AI is only useful if you can trust it. We help businesses use AI agents and automation with clear rules, limited access, a record of what ran and a person in charge of the decisions that matter.",
       image: { src: "/site-images/photos/ai-network-diagram.png", alt: "An AI system connected to business documents and reporting" },
@@ -498,7 +508,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "Does the Privacy Act apply to our automations?", answer: "It can. From 10 December 2026, organisations covered by the Australian Privacy Principles must explain certain automated decisions in their privacy policy. Our guide explains the change. This is general information, not legal advice." },
       { question: "Can you review automations we already have?", answer: "Yes. We can review existing automations and AI tools for access, logging and ownership, and recommend changes." },
     ],
-    cta: { title: "Use AI with the right controls in place", body: "Tell us how your team uses AI today. We will show you the simplest controls that make it safe to keep going.", label: "Discuss a controlled AI workflow" },
+    cta: { title: "Use AI with the right controls in place", highlight: "the right controls", body: "Tell us how your team uses AI today. We will show you the simplest controls that make it safe to keep going.", label: "Discuss a controlled AI workflow" },
   },
   {
     slug: "automated-decisions-privacy",
@@ -510,6 +520,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Privacy",
       title: "Automated decisions and the Privacy Act",
+      highlight: "the Privacy Act",
       lead:
         "From 10 December 2026, organisations covered by the Australian Privacy Principles must explain certain automated decisions in their privacy policy. The first step is knowing where your systems make them.",
       image: { src: "/site-images/photos/office-analytics-overlay.png", alt: "Hands reviewing printed charts and a tablet showing analytics" },
@@ -552,7 +563,7 @@ export const solutionPages: SolutionPage[] = [
       { question: "What counts as an automated decision?", answer: "Broadly, decisions made by a computer program, or where a program does something substantially and directly related to making the decision, that could significantly affect someone's rights or interests. Your adviser can confirm how this applies to you." },
       { question: "Can you help even if we are not sure we are covered?", answer: "Yes. Knowing where your systems make decisions about people is useful for privacy, customer trust and maintenance, whether or not the new rules apply to you." },
     ],
-    cta: { title: "Find out where your systems decide for you", body: "We will help you map the automations that use personal information, so your privacy review starts with facts.", label: "Talk to us about automated decisions" },
+    cta: { title: "Find out where your systems decide for you", highlight: "decide for you", body: "We will help you map the automations that use personal information, so your privacy review starts with facts.", label: "Talk to us about automated decisions" },
   },
 ];
 
@@ -562,7 +573,7 @@ export const solutionsHub = {
     "Find the automation, integration or AI solution for the problem slowing your business down, from manual data entry and slow quotes to AI governance and privacy.",
   hero: {
     eyebrow: "Solutions",
-    title: "Start with the problem, ",
+    title: "Start with the problem, not the technology",
     highlight: "not the technology",
     body: "Pick the problem that sounds most like your business. Each page explains what it costs, how we fix it and where we have done it before.",
   },

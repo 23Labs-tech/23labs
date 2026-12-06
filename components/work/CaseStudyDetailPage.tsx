@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { IndustryIcon } from "@/components/industries/IndustryIcon";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RelatedSuccessStories } from "@/components/work/RelatedSuccessStories";
@@ -46,67 +48,72 @@ function CopyParagraph({ parts }: { parts: CaseStudyCopyPart[] }) {
 
 function CaseStudyHero({ caseStudy }: { caseStudy: CaseStudy }) {
   return (
-    <header className="article-hero">
-      <div className="container narrow">
-        <div className="mono case-breadcrumb">
-          <Link href="/work" style={{ color: "inherit" }}>
-            Case Studies
-          </Link>{" "}
-          / {caseStudy.name}
-        </div>
-        {caseStudy.logo?.contain ? (
-          <div className="case-hero-logo">
-            <Image src={caseStudy.logo.src} alt={caseStudy.logo.alt} fill sizes="150px" />
-          </div>
-        ) : null}
-        <h1>{caseStudy.headline}</h1>
-        <p className="article-subheading">{caseStudy.summary}</p>
-        <div className="case-hero-meta">
-          {caseStudy.industry ? (
-            <div className="case-hero-meta-item">
-              <span className="mono">Industry</span>
-              {caseStudyIndustryHrefs[caseStudy.slug] ? (
-                <Link href={caseStudyIndustryHrefs[caseStudy.slug]} className="case-service-link">
-                  {caseStudy.industry}
-                </Link>
-              ) : (
-                <strong>{caseStudy.industry}</strong>
-              )}
+    <>
+      <DetailPageHero
+        eyebrow={caseStudy.category}
+        breadcrumb={[
+          { label: "Success stories", href: "/work" },
+          { label: caseStudy.name, href: `/case-studies/${caseStudy.slug}` },
+        ]}
+        title={caseStudy.headline}
+        highlight={caseStudy.headlineHighlight}
+        description={caseStudy.summary}
+        primaryCta={{ label: "Discuss a similar project", href: "/contact" }}
+      />
+      <section className="sec no-top">
+        <div className="container narrow">
+          {caseStudy.logo?.contain ? (
+            <div className="case-hero-logo">
+              <Image src={caseStudy.logo.src} alt={caseStudy.logo.alt} fill sizes="150px" />
             </div>
           ) : null}
-          {caseStudy.location ? (
+          <div className="case-hero-meta">
+            {caseStudy.industry ? (
+              <div className="case-hero-meta-item">
+                <span className="mono">Industry</span>
+                {caseStudyIndustryHrefs[caseStudy.slug] ? (
+                  <Link href={caseStudyIndustryHrefs[caseStudy.slug]} className="case-service-link">
+                    {caseStudy.industry}
+                  </Link>
+                ) : (
+                  <strong>{caseStudy.industry}</strong>
+                )}
+              </div>
+            ) : null}
+            {caseStudy.location ? (
+              <div className="case-hero-meta-item">
+                <span className="mono">Location</span>
+                <strong>{caseStudy.location}</strong>
+              </div>
+            ) : null}
             <div className="case-hero-meta-item">
-              <span className="mono">Location</span>
-              <strong>{caseStudy.location}</strong>
+              <span className="mono">Services Provided</span>
+              {caseStudy.services.map((service) => {
+                const href = caseStudyServiceHrefs[service];
+                return href ? (
+                  <Link href={href} className="case-service-link" key={service}>
+                    {service}
+                  </Link>
+                ) : (
+                  <strong key={service}>{service}</strong>
+                );
+              })}
             </div>
-          ) : null}
-          <div className="case-hero-meta-item">
-            <span className="mono">Services Provided</span>
-            {caseStudy.services.map((service) => {
-              const href = caseStudyServiceHrefs[service];
-              return href ? (
-                <Link href={href} className="case-service-link" key={service}>
-                  {service}
-                </Link>
-              ) : (
-                <strong key={service}>{service}</strong>
-              );
-            })}
+          </div>
+          <div className="article-image-wrap">
+            <Image
+              src={caseStudy.heroImage.src}
+              alt={caseStudy.heroImage.alt}
+              width={1200}
+              height={640}
+              preload
+              sizes="(max-width: 900px) 100vw, 860px"
+              className="article-image"
+            />
           </div>
         </div>
-      </div>
-      <div className="container article-image-wrap">
-        <Image
-          src={caseStudy.heroImage.src}
-          alt={caseStudy.heroImage.alt}
-          width={1200}
-          height={640}
-          preload
-          sizes="(max-width: 900px) 100vw, 860px"
-          className="article-image"
-        />
-      </div>
-    </header>
+      </section>
+    </>
   );
 }
 
@@ -191,11 +198,7 @@ function CaseStudyWorkflowSection({ caseStudy }: { caseStudy: CaseStudy }) {
 }
 
 function NarrativeBody({ caseStudy }: { caseStudy: CaseStudy }) {
-  const cta = caseStudy.cta ?? {
-    title: caseStudiesCta.title,
-    body: caseStudiesCta.body,
-    label: caseStudiesCta.label,
-  };
+  const cta = caseStudy.cta ?? caseStudiesCta;
 
   return (
     <>
@@ -204,17 +207,7 @@ function NarrativeBody({ caseStudy }: { caseStudy: CaseStudy }) {
       ))}
       <CaseStudyWorkflowSection caseStudy={caseStudy} />
       <RelatedSuccessStories caseStudies={getRelatedCaseStudies(caseStudy)} />
-      <section className="sec" id="closing-cta">
-        <div className="wrap cta-band reveal">
-          <h2>{cta.title}</h2>
-          <p>{cta.body}</p>
-          <div className="hero-actions">
-            <Link href="/contact" className="btn btn-primary">
-              {cta.label ?? caseStudiesCta.label}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta title={cta.title} highlight={cta.highlight} body={cta.body} />
     </>
   );
 }
@@ -328,17 +321,7 @@ function LegacyBody({ caseStudy }: { caseStudy: CaseStudy }) {
 
       <RelatedSuccessStories caseStudies={getRelatedCaseStudies(caseStudy)} />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>{caseStudiesCta.title}</h2>
-          <p>{caseStudiesCta.body}</p>
-          <div className="hero-actions">
-            <Link href="/contact" className="btn btn-primary">
-              {caseStudiesCta.label}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta title={caseStudiesCta.title} highlight={caseStudiesCta.highlight} body={caseStudiesCta.body} />
     </>
   );
 }

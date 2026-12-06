@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { HomeHero } from "@/components/sections/HomeHero";
+import { ProcessSection } from "@/components/sections/ProcessSection";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IndustryIcon } from "@/components/industries/IndustryIcon";
 import { getAllPosts } from "@/lib/blog";
 import { getCaseStudy } from "@/lib/caseStudies";
-import { homeBuildItems, homeCaseStudies, homeFaqs, homeProblems } from "@/lib/data";
+import { homeBuildItems, homeCaseStudies, homeFaqs, homeProblems, howWeWorkSteps } from "@/lib/data";
 import { industryLinks } from "@/lib/industries";
 import { createMetadata } from "@/lib/seo";
 
@@ -34,25 +36,6 @@ const homePriorityIndustries = Object.keys(homePriorityIndustryBlurbs).map((slug
 });
 
 const FALLBACK_BLOG_IMAGE = "/23labs-logo-dark.png";
-
-const homeProcessSteps = [
-  {
-    title: "Understand the workflow",
-    body: "We learn how your team works, what systems you use and where the biggest challenges are.",
-  },
-  {
-    title: "Agree a practical approach",
-    body: "We review your existing processes to identify manual tasks, disconnected systems and opportunities to improve efficiency.",
-  },
-  {
-    title: "Build and integrate",
-    body: "We develop practical solutions around your existing workflows, whether that's automation, system integrations or custom software.",
-  },
-  {
-    title: "Support and improve",
-    body: "We test, implement and refine the solution with your team, providing ongoing support as your business evolves.",
-  },
-] as const;
 
 function formatBlogDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
@@ -82,7 +65,14 @@ export default function Home() {
 
   return (
     <>
-      <HomeHero />
+      <DetailPageHero
+        eyebrow="23Labs"
+        title="We solve business problems with technology"
+        highlight="business problems"
+        description="We help businesses automate repetitive tasks, connect their existing systems and build custom software that makes everyday operations simpler and more efficient."
+        primaryCta={{ label: "Book a workflow review", href: "/workflow-review" }}
+        secondaryCta={{ label: "See our work", href: "/work" }}
+      />
 
       {/* Neutral proof strip: no client logos/testimonials exist to show yet */}
       <div className="wrap home-wrap">
@@ -97,13 +87,10 @@ export default function Home() {
       {/* The problems we solve */}
       <section className="home-sec">
         <div className="wrap home-wrap">
-          <div className="home-sec-head reveal">
-            <h2>The problems we solve</h2>
-            <p className="lead">
-              Different businesses, the same underlying pattern: work that should move on its own is
-              still moving through people.
-            </p>
-          </div>
+          <SectionHeading
+            title="The problems we solve"
+            body="Different businesses, the same underlying pattern: work that should move on its own is still moving through people."
+          />
           <div className="problem-grid reveal">
             {homeProblems.map((item) => (
               <div className="problem-card" key={item.title}>
@@ -129,9 +116,7 @@ export default function Home() {
             </div>
             <div className="home-about-copy">
               <p className="mono">About 23Labs</p>
-              <h2>
-                Practical technology, built around <span className="em">your business</span>
-              </h2>
+              <h2>Practical technology, built around your business</h2>
               <p>
                 23Labs started with a simple belief: most businesses do not need more software, they
                 need the right systems working together. We work with businesses that have outgrown
@@ -149,16 +134,10 @@ export default function Home() {
       {/* What we build */}
       <section className="home-sec" id="services">
         <div className="wrap home-wrap">
-          <div className="home-sec-head reveal">
-            <h2>What we build</h2>
-            <p className="lead">
-              Four kinds of work, all covered by{" "}
-              <Link href="/services/ongoing-support" className="text-link">
-                ongoing support
-              </Link>{" "}
-              after launch.
-            </p>
-          </div>
+          <SectionHeading
+            title="What we build"
+            body="Four kinds of work, all covered by ongoing support after launch."
+          />
           <div className="home-cell-grid cols-4 reveal">
             {homeBuildItems.map((item, index) => (
               <Link href={item.href} className="home-cell" key={item.slug}>
@@ -174,14 +153,7 @@ export default function Home() {
       {/* Priority industries */}
       <section className="home-sec">
         <div className="wrap home-wrap">
-          <div className="home-sec-head reveal">
-            <div className="home-sec-head-row">
-              <h2>Built for businesses that are growing</h2>
-              <Link href="/industries" className="text-link">
-                All industries
-              </Link>
-            </div>
-          </div>
+          <SectionHeading title="Built for businesses that are growing" />
           <div className="home-cell-grid cols-4 reveal">
             {homePriorityIndustries.map((industry) => (
               <Link href={industry.href} className="home-cell" key={industry.slug}>
@@ -191,58 +163,25 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="home-view-all reveal">
+            <Link href="/industries" className="text-link">
+              View all industries
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="home-sec">
-        <div className="wrap home-wrap">
-          <div className="home-process-grid reveal">
-            <p className="mono home-process-eyebrow">How we work</p>
-            <div className="home-process-copy">
-              <h2>We start with the business, not the technology.</h2>
-              <p>
-                Most businesses don&apos;t set out to create complicated processes. Over time, systems
-                become disconnected, manual work builds up, and simple tasks start taking longer than
-                they should.
-              </p>
-              <p>
-                At 23Labs, we focus on understanding how your business actually operates before
-                recommending a solution.
-              </p>
-              <p>
-                We look at your existing workflows, identify where time is being lost, and work out
-                what can be improved through automation, integrations or custom software.
-              </p>
-              <p>
-                The goal isn&apos;t to introduce more technology for the sake of it. It&apos;s to build
-                practical solutions that make your business easier to run.
-              </p>
-            </div>
-            <div className="home-process-steps">
-              {homeProcessSteps.map((step, index) => (
-                <div className="home-process-step" key={step.title}>
-                  <span className="home-process-num">{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProcessSection
+        eyebrow="How we work"
+        heading="We start with the business, not the technology"
+        intro="We look at how your business actually operates, identify where time is being lost, and work out what can be improved through automation, integrations or custom software."
+        steps={howWeWorkSteps}
+      />
 
       {/* Selected work */}
       <section className="home-sec" id="work">
         <div className="wrap home-wrap">
-          <div className="home-sec-head reveal">
-            <div className="home-sec-head-row">
-              <h2>Systems running in real businesses</h2>
-              <Link href="/work" className="text-link">
-                All case studies
-              </Link>
-            </div>
-          </div>
+          <SectionHeading title="Systems running in real businesses" />
           <div className="home-cell-grid cols-3 reveal">
             {workItems.map((item) => (
               <Link href={`/case-studies/${item.slug}`} className="home-cell home-work-cell" key={item.slug}>
@@ -261,6 +200,11 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="home-view-all reveal">
+            <Link href="/work" className="text-link">
+              View all case studies
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -302,21 +246,13 @@ export default function Home() {
 
       <FaqAccordion items={homeFaqs} heading="Common questions" className="home-sec" />
 
-      {/* From the blog */}
+      {/* Insights */}
       <section className="home-sec">
         <div className="wrap home-wrap">
-          <div className="home-sec-head reveal">
-            <div className="home-sec-head-row">
-              <h2>From the blog</h2>
-              <Link href="/blog" className="text-link">
-                View all articles
-              </Link>
-            </div>
-            <p className="lead">
-              Practical insights on business automation, software and making everyday operations run
-              better.
-            </p>
-          </div>
+          <SectionHeading
+            title="Insights"
+            body="Practical insights on business automation, software and making everyday operations run better."
+          />
           <div className="home-cell-grid cols-3 reveal">
             {posts.map((post) => {
               const hasImage = post.featuredImage !== FALLBACK_BLOG_IMAGE;
@@ -348,10 +284,19 @@ export default function Home() {
               );
             })}
           </div>
+          <p className="home-view-all reveal">
+            <Link href="/blog" className="text-link">
+              View all articles
+            </Link>
+          </p>
         </div>
       </section>
 
-      <FinalCta />
+      <ClosingCta
+        title="Have something worth fixing?"
+        highlight="worth fixing"
+        body="Tell us where the team is losing time. We will tell you what we would build, and whether it is worth building."
+      />
 
       <JsonLd
         data={{

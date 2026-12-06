@@ -16,6 +16,7 @@ export type CaseStudySection = {
 export type CaseStudyCta = {
   title: string;
   body: string;
+  highlight: string;
   label?: string;
 };
 
@@ -29,6 +30,8 @@ export type CaseStudy = {
   location?: string;
   services: string[];
   headline: string;
+  /** Exact substring of `headline` rendered as the one approved blue phrase. */
+  headlineHighlight: string;
   summary: string;
   heroImage: { src: string; alt: string };
   supportingImage?: { src: string; alt: string };
@@ -75,6 +78,7 @@ export const caseStudyIndustryHrefs: Record<string, string> = {
 
 export const caseStudiesCta = {
   title: "Got systems that should be working together?",
+  highlight: "working together",
   body: "We help businesses connect existing platforms, remove repetitive admin and build better workflows around the way their teams already work.",
   label: "Discuss a similar workflow",
 } as const;
@@ -94,6 +98,7 @@ export const caseStudies: CaseStudy[] = [
     location: "New Zealand",
     services: ["System Integration", "Workflow Automation", "Website Integration", "Custom Development"],
     headline: "Bullhorn, SEEK and Website Integration for Huntress Recruitment",
+    headlineHighlight: "Website Integration",
     summary:
       "23Labs helped Huntress simplify how job information moved between its recruitment systems and public website, reducing repetitive administration and improving consistency.",
     heroImage: {
@@ -120,6 +125,7 @@ export const caseStudies: CaseStudy[] = [
       "How 23Labs connected Bullhorn, SEEK and a WordPress site for NZ firm Huntress Recruitment, cutting duplicate job admin and keeping public job data consistent.",
     cta: {
       title: "Still retyping vacancy details by hand?",
+      highlight: "by hand",
       body: "If vacancy details are still being retyped between Bullhorn, SEEK and the website, tell us how that handoff works today.",
       label: "Discuss a similar workflow",
     },
@@ -281,6 +287,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "IT Services and Technology",
     services: ["Business Process Automation", "System Integration", "Workflow Automation"],
     headline: "Client onboarding automation for CorIT Tech",
+    headlineHighlight: "onboarding automation",
     summary:
       "23Labs connected CorIT Tech's CRM with its project management tools so onboarding information creates the project records and tasks, instead of staff copying the details across.",
     heroImage: {
@@ -307,6 +314,7 @@ export const caseStudies: CaseStudy[] = [
       "CorIT Tech client onboarding now creates projects from CRM data. 23Labs connected the tools. Reported saving: more than 10 hours of admin per month.",
     cta: {
       title: "Still copying client details by hand?",
+      highlight: "by hand",
       body: "If a new client still means copying details into the next system, tell us how that handoff works today.",
       label: "Discuss a similar workflow",
     },
@@ -473,6 +481,7 @@ export const caseStudies: CaseStudy[] = [
     location: "Australia",
     services: ["Website Development", "Business Process Automation", "System Integration"],
     headline: "Real estate workflow automation for an Australian office",
+    headlineHighlight: "workflow automation",
     summary:
       "23Labs improved one Australian real estate office's website and connected customer enquiries with property records and internal follow-up.",
     heroImage: {
@@ -499,6 +508,7 @@ export const caseStudies: CaseStudy[] = [
       "Real estate workflow automation for one Australian office. 23Labs improved the website and connected property enquiries so follow-up is easier to track.",
     cta: {
       title: "Still relying on someone to remember the next step?",
+      highlight: "the next step",
       body: "If enquiries and property records still depend on someone remembering the next step, we can look at that workflow with you.",
       label: "Discuss a similar workflow",
     },
@@ -680,6 +690,7 @@ export const caseStudies: CaseStudy[] = [
     location: "Auckland, New Zealand, delivered remotely",
     services: ["Web Development", "Brand-led Design", "Multi-page Build"],
     headline: "A calm, considered website rebuild for Lily Olsen Counselling",
+    headlineHighlight: "website rebuild",
     summary:
       "23Labs rebuilt Lily Olsen Counselling's website across four pages with a calm, considered design and a clear path to booking.",
     heroImage: {

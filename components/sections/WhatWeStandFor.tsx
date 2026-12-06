@@ -1,3 +1,4 @@
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ValueIcon } from "@/components/ui/ValueIcon";
 import { coreValues } from "@/lib/data";
 
@@ -5,9 +6,7 @@ export function WhatWeStandFor() {
   return (
     <section className="standfor-sec sec no-top">
       <div className="wrap">
-        <div className="standfor-intro reveal">
-          <h2 className="standfor-title">Built on a few things we won&apos;t compromise</h2>
-        </div>
+        <SectionHeading title="Built on a few things we won't compromise" />
         <div className="standfor-grid reveal">
           {coreValues.map((item) => (
             <div className="standfor-item" key={item.title}>

@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HowWeHelpShowcase } from "@/components/services/HowWeHelpShowcase";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbList, faqPageJsonLd, serviceJsonLd } from "@/lib/schema";
 import { caseStudyPath, resolveCaseStudy } from "@/lib/caseStudyMatch";
 import {
   getServiceLandingPage,
-  servicePricingNote,
   type ServiceLandingPageData,
   type ServiceTextPart,
 } from "@/lib/services";
@@ -43,18 +43,15 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
       <DetailPageHero
         eyebrow="Services"
         title={service.hero.title}
-        subheading={service.hero.subheading}
+        highlight={service.hero.highlight}
         description={service.hero.lead}
-        primaryCta={{ label: service.hero.ctaLabel, href: contactHref }}
+        primaryCta={{ label: "Book a workflow review", href: "/workflow-review" }}
         secondaryCta={{ label: "How we approach it", href: "#approach" }}
       />
 
       <section className="sec no-top">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{service.audience.heading}</h2>
-            <p className="lead">{service.audience.intro}</p>
-          </div>
+          <SectionHeading title={service.audience.heading} body={service.audience.intro} />
           <div className="problem-grid reveal">
             {service.audience.items.map((item) => (
               <div className="problem-card" key={item.title}>
@@ -68,10 +65,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head sec-head-center reveal">
-            <h2 className="sec-title">{service.problem.heading}</h2>
-            <p className="lead">{service.problem.intro}</p>
-          </div>
+          <SectionHeading title={service.problem.heading} body={service.problem.intro} />
           <div className="problem-grid reveal">
             {service.problem.items.map((item) => (
               <div className="problem-card" key={item.title}>
@@ -85,19 +79,14 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head sec-head-center reveal">
-            <h2 className="sec-title">{service.howWeHelp.heading}</h2>
-            <p className="lead">{service.howWeHelp.intro}</p>
-          </div>
+          <SectionHeading title={service.howWeHelp.heading} body={service.howWeHelp.intro} />
           <HowWeHelpShowcase capabilities={service.howWeHelp.capabilities} />
         </div>
       </section>
 
       <section className="sec no-top">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{service.boundary.heading}</h2>
-          </div>
+          <SectionHeading title={service.boundary.heading} />
           <div className="text-block reveal">
             <p>
               <RichText parts={service.boundary.parts} />
@@ -112,16 +101,13 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
         eyebrow="How we work"
         heading={service.engagement.heading}
         intro={service.engagement.intro}
-        cta={{ href: contactHref, label: service.engagement.ctaLabel }}
+        cta={{ href: contactHref, label: "Let's talk" }}
         steps={service.engagement.steps}
       />
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{service.useCases.heading}</h2>
-            <p className="lead">{service.useCases.intro}</p>
-          </div>
+          <SectionHeading title={service.useCases.heading} body={service.useCases.intro} />
           <div className="usecase-grid reveal">
             {service.useCases.items.map((item) => (
               <div className="usecase-card" key={item.label}>
@@ -144,9 +130,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{service.proof.heading}</h2>
-          </div>
+          <SectionHeading title={service.proof.heading} />
           <div className="text-block reveal">
             <p>
               <RichText parts={service.proof.intro} />
@@ -160,7 +144,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
                   <h3>{item.label}</h3>
                   <p>{item.summary}</p>
                   <Link href={item.href} className="work-link">
-                    Read the project
+                    Discuss a similar project
                   </Link>
                 </div>
               ))}
@@ -172,9 +156,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
       {relatedServices.length ? (
         <section className="sec no-top related-sec">
           <div className="wrap">
-            <div className="sec-head related-head reveal">
-              <h2 className="sec-title">You might also need</h2>
-            </div>
+            <SectionHeading title="You might also need" />
             <div className="related-links reveal">
               {relatedServices.map((item) => (
                 <Link href={item.href} className="related-link" key={item.slug}>
@@ -191,16 +173,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
 
       <FaqAccordion items={service.faqs} idPrefix={`faq-${service.slug}`} />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>{service.cta.title}</h2>
-          <p>{service.cta.body}</p>
-          <p>{servicePricingNote}</p>
-          <div className="hero-actions">
-            <ButtonLink href={contactHref}>{service.cta.label}</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta title={service.cta.title} highlight={service.cta.highlight} body={service.cta.body} />
 
       <JsonLd
         data={{

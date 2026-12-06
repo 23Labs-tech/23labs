@@ -101,32 +101,30 @@ export const processSteps = [
   },
 ];
 
-export const workflowFramework = [
+/**
+ * The one "how we work" process-step set used everywhere a generic,
+ * company-wide process is shown (home, about, industries). A service's
+ * own bespoke engagement steps (lib/services.ts) describe that specific
+ * service's real process and are not replaced by this.
+ */
+export const howWeWorkSteps = [
   {
-    step: "Step 01",
-    title: "Discover",
-    body:
-      "We start by understanding how the business currently operates, where time is being lost, what tools are being used, and which manual tasks are slowing the team down.",
+    title: "Understand the workflow",
+    body: "We learn how your team works, what systems you use and where the biggest challenges are.",
   },
   {
-    step: "Step 02",
-    title: "Map",
-    body:
-      "We turn the current process into a clear workflow, identifying what can be simplified, automated, connected, or improved without disrupting the way the business already works.",
+    title: "Agree a practical approach",
+    body: "We review your existing processes to identify manual tasks, disconnected systems and opportunities to improve efficiency.",
   },
   {
-    step: "Step 03",
-    title: "Build",
-    body:
-      "We create the right solution for the client, whether that is custom software, app development, API integration, workflow automation, AI agents, or connected internal systems.",
+    title: "Build and integrate",
+    body: "We develop practical solutions around your existing workflows, whether that's automation, system integrations or custom software.",
   },
   {
-    step: "Step 04",
-    title: "Optimise",
-    body:
-      "We review the results, measure time saved, improve the workflow, support team adoption, and help the client scale the solution into other areas of the business.",
+    title: "Support and improve",
+    body: "We test, implement and refine the solution with your team, providing ongoing support as your business evolves.",
   },
-];
+] as const;
 
 export const coreValues = [
   {

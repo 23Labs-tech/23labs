@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaSection } from "@/components/sections/CtaSection";
-import { PageHero } from "@/components/sections/PageHero";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WhatWeStandFor } from "@/components/sections/WhatWeStandFor";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BreadcrumbJsonLd } from "@/components/site/BreadcrumbJsonLd";
-import { workflowFramework } from "@/lib/data";
+import { howWeWorkSteps } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -19,52 +20,50 @@ export const metadata: Metadata = createMetadata({
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About 23Labs"
-        title="A practical technology partner for the way your business actually works."
-        body="23Labs serves clients across Australia and New Zealand remotely from Melbourne. We design and build business automation, custom software and connected systems for those clients."
+      <DetailPageHero
+        eyebrow="About"
+        title="A practical technology partner for the way your business works"
+        highlight="the way your business works"
+        description="23Labs serves clients across Australia and New Zealand remotely from Melbourne. We design and build business automation, custom software and connected systems for those clients."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
       />
 
       <section className="sec">
         <div className="wrap">
-          <div className="story-grid reveal">
-            <h2>
-              Our <span className="em">story</span>
-            </h2>
-            <div className="story-copy">
-              <p>
-                We work with businesses that have outgrown spreadsheets, manual processes and disconnected
-                software, replacing unnecessary complexity with systems designed around how they actually
-                operate.
-              </p>
-              <p>
-                23Labs started with a simple belief: most businesses do not need more software, they need
-                the right systems working together. Too often teams are stuck doing repetitive manual work,
-                copying information between tools, and chasing tasks that technology should be handling
-                quietly in the background.
-              </p>
-              <p>
-                We partner with growing businesses to find where the friction is and build practical
-                solutions that actually get used, from automating day-to-day operations to designing custom
-                software and connected systems that are built to last.
-              </p>
-              <p>
-                We keep the software you already use where it is doing its job, explain what we are
-                proposing without jargon, and scope the smallest change that actually solves the problem
-                rather than the biggest one we could sell. See the kind of work this leads to on{" "}
-                <Link href="/work">real client projects</Link>, or browse{" "}
-                <Link href="/services">the services we offer</Link>.
-              </p>
-              <p>
-                Whatever the project, the goal is always the same: smarter systems that save time, reduce
-                errors, and give your team confidence to grow.
-              </p>
-              <p>
-                For businesses in New Zealand, that work is delivered remotely from Melbourne.{" "}
-                <Link href="/new-zealand">How we work with New Zealand businesses</Link>. For how we handle
-                data and access, see our <Link href="/security">security and governance approach</Link>.
-              </p>
-            </div>
+          <SectionHeading title="Our story" />
+          <div className="text-block reveal">
+            <p>
+              We work with businesses that have outgrown spreadsheets, manual processes and disconnected
+              software, replacing unnecessary complexity with systems designed around how they actually
+              operate.
+            </p>
+            <p>
+              23Labs started with a simple belief: most businesses do not need more software, they need
+              the right systems working together. Too often teams are stuck doing repetitive manual work,
+              copying information between tools, and chasing tasks that technology should be handling
+              quietly in the background.
+            </p>
+            <p>
+              We partner with growing businesses to find where the friction is and build practical
+              solutions that actually get used, from automating day-to-day operations to designing custom
+              software and connected systems that are built to last.
+            </p>
+            <p>
+              We keep the software you already use where it is doing its job, explain what we are
+              proposing without jargon, and scope the smallest change that actually solves the problem
+              rather than the biggest one we could sell. See the kind of work this leads to on{" "}
+              <Link href="/work">real client projects</Link>, or browse{" "}
+              <Link href="/services">the services we offer</Link>.
+            </p>
+            <p>
+              Whatever the project, the goal is always the same: smarter systems that save time, reduce
+              errors, and give your team confidence to grow.
+            </p>
+            <p>
+              For businesses in New Zealand, that work is delivered remotely from Melbourne.{" "}
+              <Link href="/new-zealand">How we work with New Zealand businesses</Link>. For how we handle
+              data and access, see our <Link href="/security">security and governance approach</Link>.
+            </p>
           </div>
         </div>
       </section>
@@ -72,23 +71,16 @@ export default function AboutPage() {
       <WhatWeStandFor />
 
       <ProcessSection
-        layout="split"
         eyebrow="How we work"
-        heading={
-          <>
-            How 23Labs Helps Clients <span className="em">Work Smarter</span>
-          </>
-        }
+        heading="How 23Labs helps clients work smarter"
         intro="We find the manual work slowing the business down, then build practical systems that save time, connect tools, and improve how work gets done."
-        timelineLabel="The 23Labs Client Workflow Framework"
-        steps={workflowFramework.map((item) => ({ title: item.title, body: item.body }))}
+        steps={howWeWorkSteps}
       />
 
-      <CtaSection
+      <ClosingCta
         title="Ready to remove the busywork?"
+        highlight="the busywork"
         body="Tell us where the friction is and we'll show you a practical path forward, no obligation."
-        href="/contact"
-        label="Talk to us"
       />
       <BreadcrumbJsonLd
         items={[

@@ -1248,6 +1248,16 @@ main > section.sec:last-of-type::after {
   white-space: nowrap;
 }
 
+/*
+ * An "All X" link that used to sit beside a section H2 (.home-sec-head-row)
+ * now sits centred below the section's content instead - see the design-
+ * consistency rules in DESIGN_SYSTEM.md.
+ */
+.home-view-all {
+  margin-top: var(--type-desc-content-gap);
+  text-align: center;
+}
+
 @media (max-width: 760px) {
   .home-sec-head-row {
     flex-direction: column;
@@ -1691,7 +1701,9 @@ main > section.sec:last-of-type::after {
 /* ---------- Detail page hero (service / industry full-bleed) ---------- */
 
 .detail-hero {
+  position: relative;
   background: var(--paper-2);
+  border-bottom: 1px solid var(--home-line);
 }
 
 .detail-hero-shell {
@@ -1705,26 +1717,40 @@ main > section.sec:last-of-type::after {
   margin-inline: auto;
 }
 
+.detail-hero-breadcrumb {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.detail-hero-breadcrumb a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-hero-breadcrumb a:hover,
+.detail-hero-breadcrumb a:focus-visible {
+  color: var(--ink);
+}
+
+.detail-hero-breadcrumb-sep {
+  margin: 0 6px;
+}
+
 .detail-hero .mono {
   display: inline-block;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .detail-hero h1 {
   margin: 0 0 16px;
 }
 
-.detail-hero-sub {
-  margin: 0 0 16px;
-  color: var(--accent);
-  font-size: clamp(22px, 1.6vw + 14px, 28px);
-  font-weight: 400;
-  line-height: 1.3;
-}
-
 .detail-hero .lead {
   max-width: 640px;
-  margin: 0 auto 8px;
+  margin: 0 auto;
 }
 
 .detail-hero .hero-actions {
@@ -2844,40 +2870,6 @@ a.problem-card-link .work-link {
   line-height: 1.6;
 }
 
-.final-cta {
-  background: var(--home-bg);
-  text-align: center;
-}
-
-.final-cta-in {
-  max-width: 864px;
-  margin-inline: auto;
-  border: 1px solid var(--home-line);
-  padding: clamp(48px, 7vw, 80px) clamp(24px, 5vw, 56px);
-}
-
-.final-cta-in h2 {
-  color: var(--h2-color);
-  font-size: var(--h2-size);
-  font-weight: var(--h2-weight);
-  line-height: var(--h2-line-height);
-  letter-spacing: var(--h2-letter-spacing);
-}
-
-.final-cta-in .lead {
-  margin-top: var(--type-heading-desc-gap);
-  max-width: var(--desc-max-width);
-  margin-inline: auto;
-  color: var(--desc-color);
-  font-size: var(--desc-size);
-  font-weight: var(--desc-weight);
-  line-height: var(--desc-line-height);
-}
-
-.final-cta-in .btn {
-  margin-top: 36px;
-}
-
 .faq-list {
   max-width: 760px;
   margin: 32px auto 0;
@@ -3306,7 +3298,17 @@ a.proof-link .work-link {
   height: 14px;
 }
 
-.cta-band,
+/*
+ * The one closing-CTA component (ClosingCta.tsx, replacing the former
+ * FinalCta/CtaSection split) plus .inline-cta, a mid-page variant of the
+ * same bordered-box treatment used where a page needs a CTA that isn't
+ * the final one (e.g. a proof section). Both share this look.
+ */
+.closing-cta {
+  background: var(--paper-2);
+}
+
+.closing-cta-in,
 .inline-cta {
   max-width: 864px;
   margin: 0 auto;
@@ -3316,7 +3318,7 @@ a.proof-link .work-link {
   text-align: center;
 }
 
-.cta-band h2,
+.closing-cta-in h2,
 .inline-cta h2 {
   color: var(--h2-color);
   font-size: var(--h2-size);
@@ -3325,7 +3327,7 @@ a.proof-link .work-link {
   letter-spacing: var(--h2-letter-spacing);
 }
 
-.cta-band p,
+.closing-cta-in .lead,
 .inline-cta p {
   max-width: var(--desc-max-width);
   margin: var(--type-heading-desc-gap) auto 0;
@@ -3335,7 +3337,7 @@ a.proof-link .work-link {
   line-height: var(--desc-line-height);
 }
 
-.cta-band .hero-actions,
+.closing-cta-in .hero-actions,
 .inline-cta .hero-actions {
   justify-content: center;
   margin-top: 32px;
@@ -3929,56 +3931,21 @@ a.proof-link .work-link {
 
 /* ---------- Case studies listing page ---------- */
 
-.cs-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
-}
-
-.cs-head-copy {
-  max-width: 760px;
-}
-
-.cs-head .hero-sub {
-  margin: 14px 0 0;
-  color: var(--ink-soft);
-  font-size: 18px;
-  font-weight: 400;
-}
-
-.cs-head h1 {
-  margin-top: 14px;
-  font-family: var(--font-sans), "Poppins", Arial, sans-serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1.08;
-}
-
-.cs-head .lead {
-  margin-top: 16px;
-  max-width: 56ch;
-}
-
 .cs-count {
-  flex-shrink: 0;
-  padding-bottom: 8px;
+  display: block;
+  margin-bottom: 24px;
   color: var(--ink-faint);
-  font-family: var(--font-sans), "Poppins", Arial, sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.08em;
+  text-align: center;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .cs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-top: 56px;
 }
 
 .cs-card {

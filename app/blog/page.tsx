@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BlogList } from "@/components/blog/BlogList";
-import { CtaSection } from "@/components/sections/CtaSection";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { BreadcrumbJsonLd } from "@/components/site/BreadcrumbJsonLd";
 import { getAllPosts } from "@/lib/blog";
 import { createMetadata } from "@/lib/seo";
@@ -20,11 +20,10 @@ export default function BlogPage() {
     <>
       <BlogList posts={posts} />
 
-      <CtaSection
+      <ClosingCta
         title="Want to talk about your own project?"
+        highlight="your own project"
         body="Tell us where the friction is and we'll show you a practical path forward, no obligation."
-        href="/contact"
-        label="Talk to us"
       />
       <BreadcrumbJsonLd
         items={[

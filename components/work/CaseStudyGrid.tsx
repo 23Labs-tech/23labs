@@ -1,4 +1,5 @@
 import { CaseStudyCard } from "@/components/work/CaseStudyCard";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { getAllCaseStudies } from "@/lib/caseStudies";
 
 export function CaseStudyGrid() {
@@ -7,31 +8,27 @@ export function CaseStudyGrid() {
 
   return (
     <>
-      <div className="hero-wide">
-        <div className="cs-head reveal in">
-          <div className="cs-head-copy">
-            <div className="hero-badge">Case studies</div>
-            <h1>Real business problems. Practical systems that work.</h1>
-            <p className="hero-sub">Real work. Real results.</p>
-            <p className="lead">
-              See how we help businesses simplify operations, connect systems, automate workflows and build
-              software around the way they actually work.
-            </p>
-          </div>
-          <div className="cs-count">
-            {items.length} case {items.length === 1 ? "study" : "studies"} · Newest first
-          </div>
-        </div>
-      </div>
+      <DetailPageHero
+        eyebrow="Success stories"
+        title="Practical systems running in real businesses"
+        highlight="real businesses"
+        description="See how we help businesses simplify operations, connect systems, automate workflows and build software around the way they actually work."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
+      />
 
-      <div className="wrap">
-        <div className="cs-grid">
-          {featuredItem ? <CaseStudyCard item={featuredItem} featured /> : null}
-          {restItems.map((item) => (
-            <CaseStudyCard item={item} key={item.slug} />
-          ))}
+      <section className="sec no-top">
+        <div className="wrap">
+          <p className="cs-count">
+            {items.length} case {items.length === 1 ? "study" : "studies"} · Newest first
+          </p>
+          <div className="cs-grid">
+            {featuredItem ? <CaseStudyCard item={featuredItem} featured /> : null}
+            {restItems.map((item) => (
+              <CaseStudyCard item={item} key={item.slug} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

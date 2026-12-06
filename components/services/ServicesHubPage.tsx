@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { ServiceCardsGrid } from "@/components/sections/ServiceCardsGrid";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbList, organizationId, websiteId } from "@/lib/schema";
@@ -16,32 +18,24 @@ const serviceCards = serviceLandingPages.map((service) => ({
 export function ServicesHubPage() {
   return (
     <>
-      <header className="page-hero industry-hero">
-        <div className="hero-wide reveal in">
-          <div className="hero-badge">{servicesHub.hero.eyebrow}</div>
-          <h1>
-            {servicesHub.hero.title}
-            {servicesHub.hero.highlight ? <span className="em">{servicesHub.hero.highlight}</span> : null}
-          </h1>
-          <p className="lead">{servicesHub.hero.lead}</p>
-          <p className="lead-2">{servicesHub.hero.lead2}</p>
-        </div>
-      </header>
+      <DetailPageHero
+        eyebrow={servicesHub.hero.eyebrow}
+        title={servicesHub.hero.title}
+        highlight={servicesHub.hero.highlight}
+        description={servicesHub.hero.lead}
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
+      />
 
       <section className="sec no-top">
         <div className="wrap">
-          <div className="sec-head industry-sec-head reveal">
-            <h2 className="sec-title">Six services</h2>
-          </div>
+          <SectionHeading title="Six services" />
           <ServiceCardsGrid items={serviceCards} />
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head industry-sec-head reveal">
-            <h2 className="sec-title">Which one applies</h2>
-          </div>
+          <SectionHeading title="Which service applies" />
           <div className="text-block reveal">
             <p>
               <Link href="/services/business-process-automation">Business process automation</Link> is for a step
@@ -75,15 +69,11 @@ export function ServicesHubPage() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>{servicesHub.cta.title}</h2>
-          <p>{servicesHub.cta.body}</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">{servicesHub.cta.label}</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title={servicesHub.cta.title}
+        highlight={servicesHub.cta.highlight}
+        body={servicesHub.cta.body}
+      />
 
       <JsonLd
         data={{

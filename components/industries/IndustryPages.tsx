@@ -3,59 +3,23 @@ import { CheckIcon, IndustryIcon } from "@/components/industries/IndustryIcon";
 import { IndustryProblemSection } from "@/components/industries/IndustryProblemSection";
 import { IndustrySolutionsGrid } from "@/components/industries/IndustrySolutionsGrid";
 import { IndustrySuccessStories } from "@/components/industries/IndustrySuccessStories";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { ProcessSection } from "@/components/sections/ProcessSection";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import {
   industryLinks,
   industryOverview,
-  industryProcess,
   industrySomethingElseCta,
   type CopyBlock,
   type IndustryPageData,
 } from "@/lib/industries";
+import { howWeWorkSteps } from "@/lib/data";
 import { industryCostFaq, industryCostQuestions } from "@/lib/industryPricing";
 import { breadcrumbList, faqPageJsonLd, serviceJsonLd } from "@/lib/schema";
 import { resolveSuccessStories } from "@/lib/successStories";
-
-type SplitHeadingProps = {
-  title: string;
-  highlight?: string;
-  after?: string;
-};
-
-function SplitHeading({ title, highlight, after }: SplitHeadingProps) {
-  return (
-    <>
-      {title}
-      {highlight ? <span className="em">{highlight}</span> : null}
-      {after}
-    </>
-  );
-}
-
-function SectionHeading({
-  title,
-  highlight,
-  after,
-  body,
-}: {
-  eyebrow: string;
-  title: string;
-  highlight?: string;
-  after?: string;
-  body?: string;
-}) {
-  return (
-    <div className="sec-head industry-sec-head reveal">
-      <h2 className="sec-title">
-        <SplitHeading title={title} highlight={highlight} after={after} />
-      </h2>
-      {body ? <p className="lead">{body}</p> : null}
-    </div>
-  );
-}
 
 function isCopyParts(paragraph: CopyBlock): paragraph is Exclude<CopyBlock, string> {
   return typeof paragraph !== "string";
@@ -95,13 +59,7 @@ function IndustryProofSection({ proof }: { proof: NonNullable<IndustryPageData["
   return (
     <section className="sec">
       <div className="wrap">
-        <div className="sec-head reveal">
-          <span className="mono">{proof.eyebrow}</span>
-          <h2 className="sec-title">
-            {proof.title}
-            {proof.highlight ? <span className="em">{proof.highlight}</span> : null}
-          </h2>
-        </div>
+        <SectionHeading eyebrow={proof.eyebrow} title={proof.title} />
         <div className="text-block reveal">
           {proof.paragraphs.map((paragraph, index) => (
             <RichParagraph paragraph={paragraph} key={index} />
@@ -127,13 +85,7 @@ function IndustryWorkflowSection({ workflows }: { workflows: NonNullable<Industr
   return (
     <section className="sec">
       <div className="wrap">
-        <div className="sec-head reveal">
-          <span className="mono">{workflows.eyebrow}</span>
-          <h2 className="sec-title">
-            {workflows.title}
-            {workflows.highlight ? <span className="em">{workflows.highlight}</span> : null}
-          </h2>
-        </div>
+        <SectionHeading eyebrow={workflows.eyebrow} title={workflows.title} />
         {workflows.paragraphs?.length ? (
           <div className="text-block reveal">
             {workflows.paragraphs.map((paragraph, index) => (
@@ -169,22 +121,6 @@ function visibleFaqs(industry: IndustryPageData) {
   return faqs;
 }
 
-function ConsultationCta({ title, body, label = "Book a discovery call" }: { title: string; body: string; label?: string }) {
-  return (
-    <section className="sec">
-      <div className="wrap cta-band reveal">
-        <h2>{title}</h2>
-        <p>{body}</p>
-        <div className="hero-actions">
-          <Link href="/contact" className="btn btn-primary">
-            {label}
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function SomethingElseCta() {
   return (
     <section className="sec no-top">
@@ -197,7 +133,7 @@ function SomethingElseCta() {
           </p>
           <div className="hero-actions">
             <Link href="/contact" className="btn btn-primary">
-              {industrySomethingElseCta.cta}
+              Let&apos;s talk
             </Link>
           </div>
         </div>
@@ -224,20 +160,17 @@ const industryLinksForHub = [
 export function IndustriesOverviewPage() {
   return (
     <>
-      <header className="page-hero industry-hero">
-        <div className="hero-wide reveal in">
-          <div className="hero-badge">{industryOverview.hero.eyebrow}</div>
-          <h1>
-            <SplitHeading title={industryOverview.hero.title} highlight={industryOverview.hero.highlight} />
-          </h1>
-          <p className="lead">{industryOverview.hero.lead}</p>
-          <p className="lead-2">{industryOverview.hero.lead2}</p>
-        </div>
-      </header>
+      <DetailPageHero
+        eyebrow={industryOverview.hero.eyebrow}
+        title={industryOverview.hero.title}
+        highlight={industryOverview.hero.highlight}
+        description={industryOverview.hero.lead}
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
+      />
 
       <section className="sec no-top">
         <div className="wrap">
-          <SectionHeading eyebrow="Who we work with" title="Industries We " highlight="Work With" />
+          <SectionHeading eyebrow="Who we work with" title="Industries we work with" />
           <div className="industry-grid reveal">
             {industryLinksForHub.map((industry) => (
               <Link href={industry.href} className="industry-card industry-card-link" key={industry.slug}>
@@ -256,7 +189,6 @@ export function IndustriesOverviewPage() {
           <SectionHeading
             eyebrow={industryOverview.fix.eyebrow}
             title={industryOverview.fix.title}
-            highlight={industryOverview.fix.highlight}
             body={industryOverview.fix.body}
           />
           <div className="svc-checklist reveal">
@@ -272,41 +204,25 @@ export function IndustriesOverviewPage() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHeading
-            eyebrow={industryOverview.approach.eyebrow}
-            title={industryOverview.approach.title}
-            highlight={industryOverview.approach.highlight}
-            after={industryOverview.approach.after}
-          />
+          <SectionHeading eyebrow={industryOverview.approach.eyebrow} title={industryOverview.approach.title} />
           <TextBlock paragraphs={industryOverview.approach.paragraphs} />
         </div>
       </section>
 
-      <ProcessSection
-        eyebrow={industryOverview.process.eyebrow}
-        heading={
-          <>
-            {industryOverview.process.title}
-            {industryOverview.process.highlight ? (
-              <span className="em">{industryOverview.process.highlight}</span>
-            ) : null}
-          </>
-        }
-        steps={industryOverview.process.steps}
-      />
+      <ProcessSection eyebrow="How it works" heading="The 23Labs process" steps={howWeWorkSteps} />
 
       <section className="sec">
         <div className="wrap">
-          <SectionHeading
-            eyebrow={industryOverview.why.eyebrow}
-            title={industryOverview.why.title}
-            highlight={industryOverview.why.highlight}
-          />
+          <SectionHeading eyebrow={industryOverview.why.eyebrow} title={industryOverview.why.title} />
           <TextBlock paragraphs={industryOverview.why.paragraphs} />
         </div>
       </section>
 
-      <ConsultationCta title={industryOverview.cta.title} body={industryOverview.cta.body} />
+      <ClosingCta
+        title={industryOverview.cta.title}
+        highlight="better systems"
+        body={industryOverview.cta.body}
+      />
 
       <JsonLd
         data={{
@@ -332,10 +248,10 @@ export function IndustryDetailPage({ industry }: { industry: IndustryPageData })
     <>
       <DetailPageHero
         eyebrow="Industries"
-        title={`${industry.hero.title}${industry.hero.highlight}`}
-        subheading={industry.hero.subheading}
+        title={industry.hero.title}
+        highlight={industry.hero.highlight}
         description={industry.hero.lead}
-        primaryCta={{ label: industry.hero.ctaLabel ?? "Start a conversation", href: "/contact" }}
+        primaryCta={{ label: "Book a workflow review", href: "/workflow-review" }}
         secondaryCta={{ label: "See what we can automate", href: "#solutions" }}
       />
 
@@ -362,20 +278,11 @@ export function IndustryDetailPage({ industry }: { industry: IndustryPageData })
 
       <SomethingElseCta />
 
-      <ProcessSection
-        eyebrow={industryProcess.eyebrow}
-        heading={
-          <>
-            {industryProcess.title}
-            <span className="em">{industryProcess.highlight}</span>
-          </>
-        }
-        steps={industryProcess.steps}
-      />
+      <ProcessSection eyebrow="How we work" heading="The 23Labs process" steps={howWeWorkSteps} />
 
       <FaqAccordion items={faqs} idPrefix={`faq-${industry.slug}`} heading="Common questions" />
 
-      <ConsultationCta title={industry.cta.title} body={industry.cta.body} label={industry.cta.label} />
+      <ClosingCta title={industry.cta.title} highlight={industry.cta.highlight} body={industry.cta.body} />
 
       <JsonLd
         data={{

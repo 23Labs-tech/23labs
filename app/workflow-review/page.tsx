@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/sections/PageHero";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { CalendlyWidget } from "@/components/contact/CalendlyWidget";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -54,10 +54,11 @@ export default function WorkflowReviewPage() {
 
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Workflow review"
-        title="Find the workflow that's costing your team time."
-        body="Describe a repetitive process, the tools involved, roughly how often it happens and what you're trying to achieve. We'll talk it through and tell you what we'd recommend."
+        title="Find the workflow that's costing your team time"
+        highlight="costing your team time"
+        description="Describe a repetitive process, the tools involved, roughly how often it happens and what you're trying to achieve. We'll talk it through and tell you what we'd recommend."
       />
 
       <section className="sec no-top">

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/sections/PageHero";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbList, faqPageJsonLd } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
@@ -70,10 +70,12 @@ const faqs = [
 export default function TechnologiesPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Technologies"
-        title="Connect the tools your business already uses."
-        body="How we evaluate whether two systems can realistically be connected, and what that connection would actually look like."
+        title="Connect the tools your business already uses"
+        highlight="your business already uses"
+        description="How we evaluate whether two systems can realistically be connected, and what that connection would actually look like."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
       />
 
       <section className="sec no-top">
@@ -139,19 +141,11 @@ export default function TechnologiesPage() {
 
       <FaqAccordion items={faqs} idPrefix="faq-technologies" heading="Technology questions" />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>Have a specific connection in mind?</h2>
-          <p>
-            Tell us the two systems and what needs to move between them. Our{" "}
-            <Link href="/services/system-integrations">system integrations service</Link> covers this kind of
-            work in more detail.
-          </p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">Check an integration idea</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Have a specific connection in mind?"
+        highlight="connection in mind"
+        body="Tell us the two systems and what needs to move between them."
+      />
 
       <JsonLd
         data={{

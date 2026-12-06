@@ -870,24 +870,10 @@ main > section.sec:last-of-type::after {
   }
 }
 
+/* Only app/not-found.tsx still uses this hero (out of scope for the
+   page templates in DESIGN_SYSTEM.md - a 404 page has no template). */
 .page-hero {
   padding: 76px 0 72px;
-}
-
-.services-hero {
-  padding: 76px 0 80px;
-}
-
-.work-hero {
-  padding: 76px 0 64px;
-}
-
-.blog-hero {
-  padding: 76px 0 32px;
-}
-
-.industry-hero {
-  padding: 76px 0 64px;
 }
 
 .page-hero h1 {
@@ -899,32 +885,9 @@ main > section.sec:last-of-type::after {
   letter-spacing: -0.025em;
 }
 
-.work-hero h1 {
-  max-width: 24ch;
-}
-
-.industry-hero h1 {
-  max-width: 24ch;
-}
-
 .page-hero .lead {
   max-width: 64ch;
   font-size: 18px;
-}
-
-.industry-hero .lead {
-  max-width: 68ch;
-}
-
-.page-hero .lead-2 {
-  max-width: 72ch;
-  margin-top: 16px;
-  color: var(--ink-soft);
-  font-size: 16px;
-}
-
-.industry-sec-head {
-  max-width: 680px;
 }
 
 .industry-grid {
@@ -1501,102 +1464,7 @@ main > section.sec:last-of-type::after {
   }
 }
 
-/* How we work: two-column copy + numbered vertical timeline */
-
-.home-process-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  column-gap: clamp(40px, 6vw, 96px);
-  row-gap: 0;
-}
-
-.home-process-eyebrow {
-  grid-column: 1;
-  grid-row: 1;
-  margin-bottom: var(--type-eyebrow-gap);
-}
-
-.home-process-copy {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.home-process-copy h2 {
-  max-width: 20ch;
-  color: var(--h2-color);
-  font-size: var(--h2-size);
-  font-weight: var(--h2-weight);
-  line-height: var(--h2-line-height);
-  letter-spacing: var(--h2-letter-spacing);
-}
-
-.home-process-copy p {
-  margin-top: var(--type-para-gap);
-  max-width: 48ch;
-  color: var(--body-color);
-  font-size: var(--body-size);
-  line-height: var(--body-line-height);
-}
-
-.home-process-copy h2 + p {
-  margin-top: var(--type-heading-desc-gap);
-}
-
-.home-process-steps {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.home-process-step {
-  margin-bottom: 32px;
-}
-
-.home-process-step:last-child {
-  margin-bottom: 0;
-}
-
-.home-process-num {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.home-process-step h3 {
-  margin-bottom: 8px;
-  color: var(--h3-color);
-  font-size: var(--h3-size);
-  font-weight: var(--h3-weight);
-  line-height: var(--h3-line-height);
-}
-
-.home-process-step p {
-  color: var(--body-color);
-  font-size: var(--body-size);
-  line-height: var(--body-line-height);
-}
-
 @media (max-width: 900px) {
-  .home-process-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .home-process-eyebrow,
-  .home-process-copy,
-  .home-process-steps {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .home-process-steps {
-    margin-top: 32px;
-  }
-
   .home-cell-grid.cols-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1760,56 +1628,6 @@ main > section.sec:last-of-type::after {
 
 .detail-hero + .sec {
   padding-top: clamp(80px, 7vw, 120px);
-}
-
-.svc-hero {
-  padding: 36px 0 48px;
-}
-
-.svc-hero-in {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 48px;
-}
-
-.svc-hero-copy h1 {
-  max-width: 18em;
-  margin-bottom: 12px;
-  font-size: var(--h1-size);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-.svc-hero-copy .hero-sub {
-  margin: 0 0 4px;
-  color: var(--ink-soft);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.svc-hero-copy .lead {
-  max-width: 56ch;
-  margin-top: 12px;
-  font-size: clamp(15px, 1.3vw, 17px);
-  line-height: 1.5;
-}
-
-.svc-hero-copy .hero-actions {
-  margin-top: 22px;
-}
-
-.svc-hero-media {
-  position: relative;
-  aspect-ratio: 6 / 5;
-  border-radius: 0;
-  overflow: hidden;
-}
-
-.svc-hero-media img {
-  object-fit: cover;
 }
 
 .problem-grid {
@@ -2791,7 +2609,6 @@ a.problem-card-link .work-link {
  * boxes or colour fills. One canonical rule for every numbered section.
  */
 .home-cell-num::after,
-.home-process-num::after,
 .proc-step-number::after {
   content: "\2014";
 }
@@ -3135,10 +2952,6 @@ a.proof-link .work-link {
   text-underline-offset: 3px;
 }
 
-.case-breadcrumb {
-  margin-bottom: 16px;
-}
-
 .case-hero-logo {
   position: relative;
   width: 150px;
@@ -3153,11 +2966,13 @@ a.proof-link .work-link {
 
 .case-section-title {
   max-width: 34ch;
+  margin-inline: auto;
   margin-bottom: 14px;
   font-weight: 400;
   letter-spacing: -0.025em;
   font-size: clamp(24px, 2.8vw, 34px);
   line-height: 1.15;
+  text-align: center;
 }
 
 .workflow-step-icon-img {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { BlogPost } from "@/lib/blog";
 
 const FALLBACK_BLOG_IMAGE = "/23labs-logo-dark.png";
@@ -18,18 +19,10 @@ export function RelatedArticles({ posts }: RelatedArticlesProps) {
   return (
     <section className="home-sec">
       <div className="wrap home-wrap">
-        <div className="home-sec-head reveal">
-          <div className="home-sec-head-row">
-            <h2>From the blog</h2>
-            <Link href="/blog" className="text-link">
-              View all articles
-            </Link>
-          </div>
-          <p className="lead">
-            Practical insights on business automation, software and making everyday operations run
-            better.
-          </p>
-        </div>
+        <SectionHeading
+          title="Insights"
+          body="Practical insights on business automation, software and making everyday operations run better."
+        />
         <div className="home-cell-grid cols-3 related-content-grid reveal">
           {posts.map((post) => {
             const hasImage = post.featuredImage !== FALLBACK_BLOG_IMAGE;
@@ -61,6 +54,11 @@ export function RelatedArticles({ posts }: RelatedArticlesProps) {
             );
           })}
         </div>
+        <p className="home-view-all reveal">
+          <Link href="/blog" className="text-link">
+            View all articles
+          </Link>
+        </p>
       </div>
     </section>
   );

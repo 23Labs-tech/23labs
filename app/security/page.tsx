@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { PageHero } from "@/components/sections/PageHero";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { breadcrumbList, faqPageJsonLd, organizationId } from "@/lib/schema";
 import { absoluteUrl, createMetadata } from "@/lib/seo";
 import { securityAiPractices as aiPractices, securityFaqs as faqs, securityPractices as practices } from "@/lib/security";
@@ -21,12 +20,11 @@ export const metadata: Metadata = createMetadata({
 export default function SecurityPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Security and governance"
-        title="Security, data and "
+        title="Security, data and safe automation on every project"
         highlight="safe automation"
-        body="Automation and AI touch the systems and information your business depends on. This is how we handle access, credentials, personal information and AI services on every project."
-        className="industry-hero"
+        description="Automation and AI touch the systems and information your business depends on. This is how we handle access, credentials, personal information and AI services on every project."
       />
 
       <section className="sec no-top">
@@ -89,16 +87,6 @@ export default function SecurityPage() {
       </section>
 
       <FaqAccordion items={faqs} idPrefix="faq-security" heading="Security questions" />
-
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>Have security requirements we should know about?</h2>
-          <p>Tell us early. We will work within your policies, supplier process and approval steps.</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">Talk to us</ButtonLink>
-          </div>
-        </div>
-      </section>
 
       <JsonLd
         data={{

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/sections/PageHero";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { AutomationSavingsCalculator } from "@/components/tools/AutomationSavingsCalculator";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbList, faqPageJsonLd } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
@@ -46,10 +46,12 @@ const faqs = [
 export default function AutomationSavingsCalculatorPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Tools"
         title="How much time could your team get back?"
-        body="Enter a repetitive task's real numbers and see the estimated labour capacity it's costing, and what part of it automation could free up."
+        highlight="get back"
+        description="Enter a repetitive task's real numbers and see the estimated labour capacity it's costing, and what part of it automation could free up."
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
       />
 
       <section className="sec no-top">
@@ -60,15 +62,11 @@ export default function AutomationSavingsCalculatorPage() {
 
       <FaqAccordion items={faqs} idPrefix="faq-calculator" heading="About this calculator" />
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>Want a second opinion on the numbers?</h2>
-          <p>Bring the task, the systems involved and what you entered above. We&apos;ll tell you whether automation is a realistic next step.</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">Talk to 23Labs</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Want a second opinion on the numbers?"
+        highlight="second opinion"
+        body="Bring the task, the systems involved and what you entered above. We'll tell you whether automation is a realistic next step."
+      />
 
       <JsonLd
         data={{

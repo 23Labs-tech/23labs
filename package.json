@@ -11,7 +11,8 @@
     "test:lib": "node --experimental-strip-types scripts/test-lib-utils.mjs",
     "test:redirects": "node scripts/test-redirects.mjs",
     "test:calculator": "node --experimental-strip-types scripts/test-calculator.mjs",
-    "test:contact": "node --experimental-strip-types scripts/test-contact.mjs"
+    "test:contact": "node --experimental-strip-types scripts/test-contact.mjs",
+    "check:highlights": "node scripts/check-highlight-rule.mjs"
   },
   "dependencies": {
     "next": "16.2.9",

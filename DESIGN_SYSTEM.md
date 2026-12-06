@@ -86,15 +86,137 @@ new markup — `.wrap` alone is sufficient everywhere, including the shared `Nav
 - **Cards** (`.service-card`, `.industry-card`, `.proc-card`, `.blog-body`,
   homepage `.home-cell`): flat, bordered, no background distinct from the page,
   title/body text pointed at the `--h3-*`/`--body-*` tokens above.
-- **Eyebrow labels** (`.mono`): uppercase, `--eyebrow-*` tokens, used site-wide.
-  A handful of page-specific contexts (service/industry detail hero sub-labels,
-  the About page's "practical panel", the contact page hero) still render their
-  eyebrow in `--accent` via their own more-specific selector — these were judged
-  out of scope for this pass (see Outstanding below) and keep the accent-blue
-  treatment deliberately, not as an oversight.
+- **Eyebrow labels** (`.mono`): the only eyebrow style site-wide. Uppercase,
+  `--eyebrow-*` tokens, never blue. `.hero-badge` (the old blue-dot eyebrow
+  variant) has been fully removed from every real page — see "Design
+  consistency rules" below for the pass that retired it.
 - **Nav & Footer**: one shared `Navbar`/`Footer` component pair, rendered once in
   `app/layout.tsx`. Solid `--paper`-toned bar, permanent 1px bottom border,
   square dropdown panels, no blur/shadow.
+
+## Design consistency rules (the hero/heading/CTA/highlight system)
+
+This section is the source of truth for page anatomy, hero layout, section
+headings, the one-blue-phrase highlight rule, buttons/CTAs and copy style.
+Where anything above conflicts with this section, this section wins — it
+documents the pass that unified what had become three different hero
+layouts, inconsistent highlight usage, six-plus CTA button labels and two
+competing closing-CTA components.
+
+### Page anatomy
+
+Fixed block order (a page may skip a block, never reorder):
+Hero → proof strip (optional) → problem/context → what we do → how it
+works (process steps) → proof → FAQ (optional) → related links (optional)
+→ closing CTA → footer.
+
+### Hero — one component, `components/sections/DetailPageHero.tsx`
+
+Every hero on the site renders through this one component: centred,
+`--paper-2` background, a `--home-line` bottom divider, content capped at
+720px. Props: `eyebrow` (required, 1-3 words), `title` + `highlight`
+(required — see highlight rule below), `description`, optional
+`breadcrumb` (case studies only — a small link row above the eyebrow),
+optional `primaryCta`/`secondaryCta` (omitted entirely for Contact, Legal
+and blog articles). `Highlighted` (`components/ui/Highlight.tsx`) does the
+actual wrapping: it finds `highlight` as a substring of `title` and wraps
+just that phrase in `<span className="em">`, so the phrase can sit
+anywhere in the sentence, not only at the end.
+
+The hero never carries a media image. Every hero that previously had one
+(Solution detail, Location detail, New Zealand) had it removed as part of
+unifying the layout — losing the image is the direct cost of "one hero
+everywhere."
+
+### Section headings — `components/ui/SectionHeading.tsx`
+
+Every section heading except the hero H1 and the closing CTA's H2 goes
+through this component: optional `eyebrow`, `title`, optional `body`.
+Always centred (`.sec-head` has no left-aligned variant any more — the
+`align` prop was removed, since centring was already unconditional at the
+CSS level and the prop was dead). Card/paragraph text inside a section
+stays left-aligned; only the heading block itself is centred.
+
+**Split-section exception**: a genuine image-beside-copy layout (About's
+story/media split, Home's "Why 23Labs") keeps its own left-aligned
+heading and copy, capped at 2 per page. A heading-beside-copy layout with
+no image is not this exception and should use the centred `SectionHeading`
+instead (the industries hub's old "Our story"-style headings were
+converted, not exempted).
+
+An inline "View all X" link that used to sit beside a section H2
+(`.home-sec-head-row`) now sits centred below the section's content
+instead, via the `.home-view-all` class.
+
+### The highlight rule
+
+- **H1**: always exactly one `<span className="em">` phrase (via
+  `DetailPageHero`'s required `highlight` prop).
+- **Closing CTA H2**: always exactly one (via `ClosingCta`'s required
+  `highlight` prop).
+- **Every other H2/H3**: none. `SectionHeading` has no highlight prop at
+  all any more — it was removed, not just left unused, so a future page
+  can't accidentally reintroduce one.
+- The phrase is 1-4 words, a complete phrase, not Title Case, never the
+  company name.
+- `scripts/check-highlight-rule.mjs` (`npm run check:highlights`, needs
+  `npm run build && npm run start` first) crawls every URL in the live
+  sitemap and fails if any H1 doesn't have exactly one `.em`, or any
+  non-closing-CTA H2/H3 has one.
+- The 39 individual blog post H1s are not hand-curated with a specific
+  highlight phrase — `app/blog/[slug]/page.tsx` derives one
+  deterministically from the post's own title (its last 2-4 words). This
+  keeps the rule mechanically satisfied without requiring an editorial
+  pass over every post; flagged for an editor to review/improve later if
+  wanted.
+
+### Closing CTA — `components/sections/ClosingCta.tsx`
+
+The one closing-CTA component (merges the former `FinalCta.tsx` and
+`CtaSection.tsx`, both deleted). Centred, `--paper-2` background, bordered
+box, one highlighted phrase in the H2, one-sentence `body`, a single
+button defaulting to label `"Let's talk"` → `/contact` (both overridable,
+e.g. the enquiry-form deep link `/contact#enquiry` on solution pages).
+Used on every page except Contact and Legal (`/privacy-policy`,
+`/security` — both now end with their last content section, no CTA band).
+
+### Buttons and approved labels
+
+Three styles only: primary (solid), secondary (outlined, never alone),
+text link (`--accent` + arrow). Approved, consistent labels now in use:
+
+- Header nav and every closing CTA: **"Let's talk"** → `/contact`
+- Hero primary on Home, every service page, every industry page
+  (including the 3 cluster pages and both new industries) and every
+  location page: **"Book a workflow review"** → `/workflow-review`
+- Case-study / proof-section links: **"Discuss a similar project"**
+- Portfolio: **"See our work"** (Home hero secondary)
+- Listing "view all" links: **"View all case studies"** / **"View all
+  articles"** / **"View all industries"** / **"View all services"**
+
+Retired entirely: "Talk to us", "Start a conversation", "Book a discovery
+call", "Discuss a workflow to automate" and the other bespoke per-service
+CTA labels, "All case studies", "All industries", "Let's Talk" (Title
+Case, was the homepage's own outlined button directly under the header's
+solid one — now one solid "Book a workflow review" in the hero).
+
+### Copy style
+
+Sentence case everywhere (headings, buttons, nav, labels); no trailing
+full stops on headings; "and" not "&" in visible copy; "Success stories"
+as the collective noun (a single item is a "case study"); blog is
+"Insights" everywhere, including every section that lists posts
+(homepage, individual article pages' related-articles block).
+
+**One process-step set**: `lib/data.ts`'s `howWeWorkSteps` ("Understand
+the workflow / Agree a practical approach / Build and integrate / Support
+and improve") is the one generic "how we work" explainer, used on Home,
+About, the industries hub and every industry detail page. It replaced
+About's separate "Discover/Map/Build/Optimise" framework and the
+industries hub's own Title-Case step set. A service or solution's own
+`engagement`/`approach` steps are real, differentiated content describing
+that specific offering's process and are deliberately *not* folded into
+this generic set.
 
 ## Homepage-specific patterns
 
@@ -102,9 +224,14 @@ A few treatments exist only on the homepage, via `.home-*` classes, and were a
 deliberate design choice rather than something every page needed:
 
 - The bordered multi-column "cell grid" (`.home-cell-grid`) used for What We
-  Build / Selected Work / From the Blog.
-- The numbered vertical timeline (`.home-process-*`) for How We Work.
-- The diagonal clip-path image treatment (`.home-why-media`) for Why 23Labs.
+  Build / Built for businesses that are growing / Selected work / Insights.
+- The diagonal clip-path image treatment (`.home-why-media`) for Why 23Labs
+  (one of the two split-section exceptions on this page, alongside About).
+
+The homepage's own "How we work" section no longer has a bespoke 2-column
+layout (`.home-process-*`) — it now renders through `ProcessSection`, the
+same numbered-card component every other page's process steps use, which
+also centres its heading per the rule above.
 
 These were intentionally not forced onto every other page's layout — the brief
 was to standardise the *visual language* (type, colour, spacing, corners), not
@@ -138,25 +265,26 @@ no new colours, radii, shadows or fonts were introduced for them:
 - A long tail of page-specific component classes (the Calendly booking
   section, location-page and solution-page specific cards, case-study
   outcome/workflow blocks) still use `--ink-soft`/`--ink-faint` directly
-  rather than the new `--body-color`/`--label-color` tokens. They already
-  inherited the corner-squaring, container-width, and background changes
-  (all token-level), and their font sizes already matched 400-weight
-  Poppins from an earlier pass — but their exact colour values weren't
-  individually swapped to the new hex tokens in this round.
+  rather than the new `--body-color`/`--label-color` tokens.
 - `--line` (subtle component borders) was left as-is rather than unified with
-  the bolder `--home-line` used for homepage section dividers — internal pages'
-  card/list borders are intentionally lighter-weight than the homepage's major
-  section dividers.
-- Playwright is now set up (`npm run qa:screenshots`, see the script's header
-  comment) and a full mobile/tablet/laptop/desktop sweep across one
-  representative page per template has been visually reviewed. It surfaced
-  and fixed two real issues: several page-specific eyebrow labels still
-  using the old blue accent colour, and `.cta-band` (the closing CTA on
-  service/solution/location pages) missing the bordered-box treatment the
-  homepage and `.inline-cta` already use. The site has since grown to 100
-  routes (new service/solution page copy, five gated growth pages, the
-  calculator, and the restored contact form — see
-  `docs/RELEASE_READINESS.md` for the full list); not every route has been
-  individually screenshotted, only one page per distinct template, so a few
-  long-tail pages may still carry small inconsistencies this pass didn't
-  surface.
+  the bolder `--home-line` used for homepage section dividers.
+- **Contact page layout**: rule says the enquiry form and the Calendly
+  booking widget should sit side by side; they're still stacked (form,
+  then booking). Not restructured in this pass — flagged, not fixed.
+- **Cards and grids**: the four-card-type rule (feature/proof/article/
+  process-step, no orphans) was not audited page by page. One known
+  orphan: `ServiceLandingPage`'s "You might also need" related-services
+  grid can render 3 items in what reads as a 2-up layout on some pages.
+  Spot-checked via screenshots, not exhaustively swept.
+- **Blog post H1 highlights** are derived programmatically (see "The
+  highlight rule" above), not hand-curated per post.
+- **Case study "results row" (3 key numbers)**: not added. None of the 4
+  published case studies have clean, already-approved 3-number summary
+  data to populate it without inventing figures, so the block was
+  skipped rather than filled with placeholder numbers.
+- `npm run check:highlights` (new) passed on all 93 sitemap URLs as of
+  this pass; `npm run qa:screenshots` was run and visually reviewed for
+  Home, About, one service detail, the Industries hub, Recruitment,
+  Success stories (/work), one case study, the Blog hub, one article,
+  Contact, Melbourne and Privacy. Not every one of the 102 routes was
+  individually screenshotted — only one page per distinct template.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/sections/PageHero";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
 import { BreadcrumbJsonLd } from "@/components/site/BreadcrumbJsonLd";
 import { createMetadata } from "@/lib/seo";
 
@@ -14,10 +14,11 @@ export const metadata: Metadata = createMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <PageHero
+      <DetailPageHero
         eyebrow="Privacy"
-        title="Privacy Policy"
-        body="How 23Labs handles personal information when you visit www.23labs.co, contact us, or work with us. Written in plain English."
+        title="How we handle your personal information"
+        highlight="personal information"
+        description="How 23Labs handles personal information when you visit www.23labs.co, contact us, or work with us. Written in plain English."
       />
 
       <section className="sec no-top">

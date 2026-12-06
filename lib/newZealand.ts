@@ -98,7 +98,8 @@ export const newZealandPage = {
     },
   ],
   cta: {
-    title: "Tell us where the manual work sits.",
+    title: "Tell us where the manual work sits",
+    highlight: "the manual work sits",
     body: "A short conversation is enough to start. Bring the process and the systems involved. We will say whether automation, an integration or custom software is the right first step.",
     label: "Contact 23Labs",
   },

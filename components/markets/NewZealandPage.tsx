@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { industryLinks } from "@/lib/industries";
 import { newZealandPage } from "@/lib/newZealand";
@@ -30,41 +31,18 @@ export function NewZealandPage() {
 
   return (
     <>
-      <header className="svc-hero">
-        <div className="hero-wide svc-hero-in">
-          <div className="reveal in svc-hero-copy">
-            <div className="mono">{newZealandPage.hero.eyebrow}</div>
-            <h1>
-              {newZealandPage.hero.title}
-              {newZealandPage.hero.highlight ? <span className="em">{newZealandPage.hero.highlight}</span> : null}
-            </h1>
-            <p className="hero-sub">{newZealandPage.hero.subheading}</p>
-            <p className="lead">{newZealandPage.hero.lead}</p>
-            <div className="hero-actions">
-              <ButtonLink href="/contact">{newZealandPage.hero.ctaLabel}</ButtonLink>
-              <Link href="#services" className="btn btn-ghost">
-                {newZealandPage.hero.secondaryLabel}
-              </Link>
-            </div>
-          </div>
-          <div className="reveal in svc-hero-media">
-            <Image
-              src={newZealandPage.hero.image.src}
-              alt={newZealandPage.hero.image.alt}
-              fill
-              preload
-              sizes="(max-width: 900px) 100vw, 50vw"
-            />
-          </div>
-        </div>
-      </header>
+      <DetailPageHero
+        eyebrow={newZealandPage.hero.eyebrow}
+        title="Systems that make work easier for New Zealand businesses"
+        highlight="New Zealand businesses"
+        description={newZealandPage.hero.lead}
+        primaryCta={{ label: "Book a workflow review", href: "/workflow-review" }}
+        secondaryCta={{ label: newZealandPage.hero.secondaryLabel, href: "#services" }}
+      />
 
       <section className="sec no-top">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{newZealandPage.remote.heading}</h2>
-            <p className="lead">{newZealandPage.remote.intro}</p>
-          </div>
+          <SectionHeading title={newZealandPage.remote.heading} body={newZealandPage.remote.intro} />
           <div className="problem-grid reveal">
             {newZealandPage.remote.items.map((item) => (
               <div className="problem-card" key={item.title}>
@@ -78,10 +56,7 @@ export function NewZealandPage() {
 
       <section className="sec" id="services">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{newZealandPage.services.heading}</h2>
-            <p className="lead">{newZealandPage.services.intro}</p>
-          </div>
+          <SectionHeading title={newZealandPage.services.heading} body={newZealandPage.services.intro} />
           <div className="industry-grid reveal">
             {serviceLandingPages.map((service) => (
               <Link href={service.href} className="industry-card industry-card-link" key={service.slug}>
@@ -91,18 +66,17 @@ export function NewZealandPage() {
               </Link>
             ))}
           </div>
-          <Link href="/services" className="work-link full-services-link reveal">
-            All services
-          </Link>
+          <p className="home-view-all reveal">
+            <Link href="/services" className="text-link">
+              View all services
+            </Link>
+          </p>
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{newZealandPage.industries.heading}</h2>
-            <p className="lead">{newZealandPage.industries.intro}</p>
-          </div>
+          <SectionHeading title={newZealandPage.industries.heading} body={newZealandPage.industries.intro} />
           <div className="industry-grid reveal">
             {industries.map((industry) => (
               <Link href={industry.href} className="industry-card industry-card-link" key={industry.slug}>
@@ -117,9 +91,7 @@ export function NewZealandPage() {
 
       <section className="sec">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">{newZealandPage.proof.heading}</h2>
-          </div>
+          <SectionHeading title={newZealandPage.proof.heading} />
           <div className="text-block reveal">
             {newZealandPage.proof.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -137,9 +109,7 @@ export function NewZealandPage() {
 
       <section className="sec" id="faq">
         <div className="wrap">
-          <div className="sec-head reveal">
-            <h2 className="sec-title">Common questions</h2>
-          </div>
+          <SectionHeading title="Common questions" />
           <div className="faq-list">
             {newZealandPage.faqs.map((item) => (
               <article className="faq-item faq-static" key={item.question}>
@@ -151,15 +121,11 @@ export function NewZealandPage() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wrap cta-band reveal">
-          <h2>{newZealandPage.cta.title}</h2>
-          <p>{newZealandPage.cta.body}</p>
-          <div className="hero-actions">
-            <ButtonLink href="/contact">{newZealandPage.cta.label}</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title={newZealandPage.cta.title}
+        highlight={newZealandPage.cta.highlight}
+        body={newZealandPage.cta.body}
+      />
 
       <JsonLd
         data={{

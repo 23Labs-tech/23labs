@@ -3345,40 +3345,13 @@ a.proof-link .work-link {
 
 /* ---------- Contact ---------- */
 
-.contact-hero {
-  background: var(--paper-2);
-}
-
-.contact-hero-shell {
-  padding-top: clamp(56px, 7vw, 88px);
-  padding-bottom: clamp(56px, 7vw, 88px);
-  text-align: center;
-}
-
-.contact-hero-content {
-  max-width: 720px;
-  margin-inline: auto;
-}
-
-.contact-hero .mono {
-  display: inline-block;
-  margin-bottom: 18px;
-}
-
-.contact-hero h1 {
-  margin: 0 0 20px;
-}
-
-.contact-hero .lead {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
 .contact-hero-note {
   max-width: 640px;
-  margin: 16px auto 0;
+  margin: 24px auto 0;
+  padding: 0 var(--pad);
   color: var(--ink-faint);
   font-size: 14px;
+  text-align: center;
 }
 
 .contact-hero-note a {

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { DetailPageHero } from "@/components/sections/DetailPageHero";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/site/JsonLd";
 import { absoluteUrl } from "@/lib/seo";
 import { breadcrumbList } from "@/lib/schema";
@@ -7,24 +9,18 @@ import { solutionPages, solutionPath, solutionsHub } from "@/lib/solutions";
 export function SolutionsHubPage() {
   return (
     <>
-      <header className="page-hero industry-hero">
-        <div className="hero-wide reveal in">
-          <div className="hero-badge">{solutionsHub.hero.eyebrow}</div>
-          <h1>
-            {solutionsHub.hero.title}
-            <span className="em">{solutionsHub.hero.highlight}</span>
-          </h1>
-          <p className="lead">{solutionsHub.hero.body}</p>
-        </div>
-      </header>
+      <DetailPageHero
+        eyebrow={solutionsHub.hero.eyebrow}
+        title={solutionsHub.hero.title}
+        highlight={solutionsHub.hero.highlight}
+        description={solutionsHub.hero.body}
+        primaryCta={{ label: "Let's talk", href: "/contact" }}
+      />
 
       {solutionsHub.groups.map((group, index) => (
         <section className={index === 0 ? "sec no-top" : "sec"} key={group.category}>
           <div className="wrap">
-            <div className="sec-head industry-sec-head reveal">
-              <h2 className="sec-title">{group.heading}</h2>
-              <p className="lead">{group.intro}</p>
-            </div>
+            <SectionHeading title={group.heading} body={group.intro} />
             <div className="industry-grid reveal">
               {solutionPages
                 .filter((page) => page.category === group.category)

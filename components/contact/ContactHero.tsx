@@ -6,7 +6,9 @@ export function ContactHero() {
       <div className="wrap contact-hero-shell">
         <div className="contact-hero-content">
           <span className="mono">Contact</span>
-          <h1>Tell us what&apos;s slowing your business down.</h1>
+          <h1>
+            Tell us what&apos;s <span className="em">slowing your business down</span>.
+          </h1>
           <p className="lead">
             You don&apos;t need a technical brief. Explain the task, process or disconnected system your
             team is dealing with, and we&apos;ll work out whether the answer is automation, an integration,

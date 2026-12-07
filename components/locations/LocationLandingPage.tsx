@@ -1,3 +1,4 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -32,7 +33,9 @@ function LocationHero({ location }: { location: LocationPage }) {
       <div className="hero-wide svc-hero-in">
         <div className="reveal in svc-hero-copy">
           <div className="hero-badge">{location.heroEyebrow}</div>
-          <h1>{location.heroTitle}</h1>
+          <h1>
+            <HighlightedTitle title={location.heroTitle} highlight={location.heroHighlight} />
+          </h1>
           <p className="lead">{location.heroLead}</p>
           <div className="hero-actions">
             <ButtonLink href="/contact">

@@ -75,6 +75,7 @@ export default function PartnersPage() {
       <PageHero
         eyebrow="Partners"
         title="Better delivery together, without adding unnecessary overhead."
+        highlight="Better delivery together"
         body="23Labs supports automation and custom builds for your clients, with you keeping the client relationship where that's agreed."
       />
 

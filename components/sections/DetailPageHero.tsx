@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 
 type DetailPageHeroCta = {
   label: string;
@@ -8,6 +9,8 @@ type DetailPageHeroCta = {
 type DetailPageHeroProps = {
   eyebrow: string;
   title: string;
+  /** Phrase inside `title` shown in the accent blue. */
+  highlight?: string;
   subheading?: string;
   description: string;
   primaryCta: DetailPageHeroCta;
@@ -17,6 +20,7 @@ type DetailPageHeroProps = {
 export function DetailPageHero({
   eyebrow,
   title,
+  highlight,
   subheading,
   description,
   primaryCta,
@@ -27,7 +31,9 @@ export function DetailPageHero({
       <div className="wrap detail-hero-shell">
         <div className="detail-hero-content">
           <span className="mono">{eyebrow}</span>
-          <h1>{title}</h1>
+          <h1>
+            <HighlightedTitle title={title} highlight={highlight} />
+          </h1>
           {subheading ? <p className="detail-hero-sub">{subheading}</p> : null}
           <p className="lead">{description}</p>
           <div className="hero-actions">

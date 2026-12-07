@@ -83,6 +83,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Clear scope. Practical pricing. No mystery project."
+        highlight="Practical pricing."
         body="What actually drives the cost of an automation, integration or software project, and the shapes a project with 23Labs can take."
       />
 

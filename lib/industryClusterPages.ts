@@ -21,7 +21,7 @@ export const transportIndustryPage = {
   hero: {
     eyebrow: "Industries / Transport & Logistics",
     title: "Keep freight moving without the admin getting in the way.",
-    highlight: "",
+    highlight: "freight moving",
     subheading: "One job record, from the quote through to the invoice.",
     lead:
       "Move a job from the quote to allocation, proof of delivery and the invoice without typing it again, and connect the TMS with accounting.",
@@ -264,7 +264,7 @@ export const recruitmentIndustryPage = {
   hero: {
     eyebrow: "Industries / Recruitment",
     title: "Less admin between your ATS, job boards and recruitment team.",
-    highlight: "",
+    highlight: "Less admin",
     subheading: "Candidate and job data that moves with the role, not around it.",
     lead:
       "Bring candidate and job intake into the ATS, keep the job board and the website in step with it, and take the repeated admin out of onboarding and reporting.",
@@ -518,7 +518,7 @@ export const professionalServicesIndustryPage = {
   hero: {
     eyebrow: "Industries / Professional Services",
     title: "Spend more time serving clients, less time moving information.",
-    highlight: "",
+    highlight: "serving clients",
     subheading: "Client work that moves from proposal to delivery without retyping it.",
     lead:
       "Take a client from the proposal to onboarding, project setup and reporting without copying the same details into the next system.",

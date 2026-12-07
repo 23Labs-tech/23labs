@@ -13,6 +13,8 @@ export type ServiceLandingPageData = {
   hero: {
     eyebrow: string;
     title: string;
+    /** Phrase inside `title` shown in the accent blue. */
+    highlight?: string;
     subheading?: string;
     lead: string;
     ctaLabel: string;
@@ -116,6 +118,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / Business Process Automation",
       title: "Take repetitive administration out of the way.",
+      highlight: "repetitive administration",
       subheading: "Automation that fits the way work actually happens.",
       lead:
         "Business process automation takes a repeatable process and runs the handoffs without someone retyping the details or remembering the next step. We map how the work actually happens, then automate the parts that follow a rule.",
@@ -355,6 +358,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / AI Workflow Automation",
       title: "Use AI where it makes the work easier, not just more complicated.",
+      highlight: "makes the work easier",
       subheading: "AI that reads and sorts the information your team currently handles by hand.",
       lead:
         "AI workflow automation puts a model inside one step of a process you already run: reading a document, extracting fields, or classifying an enquiry. The rest of the workflow stays ordinary, and a person keeps the checks that matter. We suggest it only when that step needs it.",
@@ -589,6 +593,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / Custom Software Development",
       title: "Software that fits the way your business actually works.",
+      highlight: "actually works",
       subheading: "Software built around how your business actually operates.",
       lead:
         "We design and build software around the way a business actually operates: internal platforms, client and staff portals, operations tools and dashboards. It is the right path when the current tools cannot represent the work.",
@@ -820,6 +825,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / AI Agents",
       title: "AI agents designed to work within your business.",
+      highlight: "work within your business",
       subheading: "Agents that complete defined tasks inside your systems, with people on the decisions that matter.",
       lead:
         "An AI agent carries out a defined task inside your systems: answering a routine support question, preparing a sales summary, or completing an admin step it is allowed to take. It works within limits you set. It is not a general chatbot, and it is not a fixed workflow with a model attached.",
@@ -1059,6 +1065,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / System Integrations",
       title: "Make the software you already pay for work together.",
+      highlight: "work together",
       subheading: "Systems that share the same records, automatically.",
       lead:
         "System integration connects the software you already rely on, so customer, job and invoice records move between them instead of being copied by hand. Where a product has no suitable connector, we build the API or the custom connection.",
@@ -1302,6 +1309,7 @@ export const serviceLandingPages: ServiceLandingPageData[] = [
     hero: {
       eyebrow: "Services / Ongoing Support",
       title: "Keep the systems you've built useful as the business grows.",
+      highlight: "useful as the business grows",
       subheading: "Keeping what we've built reliable as your business changes.",
       lead:
         "Ongoing support keeps an existing system matched to the business after the first build: maintenance, fixes, further features, and a team that is not dependent on one person to change it.",
@@ -1527,7 +1535,7 @@ export const servicesHub = {
   hero: {
     eyebrow: "Services",
     title: "Better business systems, without the unnecessary complexity.",
-    highlight: "",
+    highlight: "Better business systems",
     lead:
       "Whether you need a repetitive task automated, two systems connected or a platform built around your team, we start with how your business actually works.",
     lead2:

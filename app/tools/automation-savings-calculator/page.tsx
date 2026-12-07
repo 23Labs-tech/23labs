@@ -49,6 +49,7 @@ export default function AutomationSavingsCalculatorPage() {
       <PageHero
         eyebrow="Tools"
         title="How much time could your team get back?"
+        highlight="get back"
         body="Enter a repetitive task's real numbers and see the estimated labour capacity it's costing, and what part of it automation could free up."
       />
 

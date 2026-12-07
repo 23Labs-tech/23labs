@@ -18,6 +18,8 @@ export type SolutionPage = {
   hero: {
     eyebrow: string;
     title: string;
+    /** Phrase inside `title` shown in the accent blue. */
+    highlight?: string;
     lead: string;
     image: { src: string; alt: string };
   };
@@ -69,6 +71,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Data entry",
       title: "Reduce manual data entry",
+      highlight: "manual data entry",
       lead:
         "Capture information once and let it flow to every system that needs it. Fewer mistakes, less copy and paste, and your team back on the work that needs a person.",
       image: { src: "/site-images/photos/workers-system-monitors.png", alt: "Two people reviewing system data across multiple monitors" },
@@ -126,6 +129,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Quoting",
       title: "Automate quotes and proposals",
+      highlight: "quotes and proposals",
       lead:
         "Turn a request into an accurate, consistent quote faster, with pricing pulled from one place, approvals routed automatically and follow-ups that do not rely on memory.",
       image: { src: "/site-images/photos/notes-planning-desk.png", alt: "A person planning workflow notes at a desk" },
@@ -181,6 +185,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Lead response",
       title: "Respond to every lead faster",
+      highlight: "every lead faster",
       lead:
         "Every enquiry gets an instant, useful reply, lands in the right record and reaches the right person, so you stop losing work to whoever answered first.",
       image: { src: "/site-images/photos/team-dashboard-presentation.png", alt: "A team reviewing a performance dashboard during a meeting" },
@@ -237,6 +242,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Onboarding",
       title: "Automate client onboarding",
+      highlight: "client onboarding",
       lead:
         "When a deal is won, the client record, project, tasks and welcome steps set themselves up, so delivery starts on time and nothing is retyped.",
       image: { src: "/site-images/photos/team-standup-tablet.png", alt: "A team member presenting project updates to colleagues" },
@@ -293,6 +299,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Spreadsheets",
       title: "Replace spreadsheet processes",
+      highlight: "spreadsheet processes",
       lead:
         "When a workbook is running a core part of the business, it is time for a system that is reliable, shared and does not break when someone edits the wrong cell.",
       image: { src: "/site-images/photos/dashboard-laptop-review.png", alt: "A person reviewing a software dashboard on a laptop" },
@@ -347,6 +354,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / CRM and accounting",
       title: "Connect your CRM and accounting",
+      highlight: "CRM and accounting",
       lead:
         "Customers, jobs and invoices move between sales and finance automatically, so both teams work from the same numbers.",
       image: { src: "/site-images/photos/connected-tools-overlay.png", alt: "Business tools connected through an automation hub" },
@@ -401,6 +409,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Documents",
       title: "Stop retyping information from every document.",
+      highlight: "every document",
       lead:
         "AI reads the invoices, forms, PDFs and emails your team processes by hand, extracts the details and sends them to the right system, with a person checking anything uncertain.",
       image: { src: "/site-images/photos/ai-analytics-overlay.png", alt: "AI analytics interface over business data" },
@@ -455,6 +464,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / AI governance",
       title: "Use AI with the right controls in place.",
+      highlight: "the right controls",
       lead:
         "AI is only useful if you can trust it. We help businesses use AI agents and automation with clear rules, limited access, a record of what ran and a person in charge of the decisions that matter.",
       image: { src: "/site-images/photos/ai-network-diagram.png", alt: "An AI system connected to business documents and reporting" },
@@ -510,6 +520,7 @@ export const solutionPages: SolutionPage[] = [
     hero: {
       eyebrow: "Solutions / Privacy",
       title: "Automated decisions and the Privacy Act",
+      highlight: "the Privacy Act",
       lead:
         "From 10 December 2026, organisations covered by the Australian Privacy Principles must explain certain automated decisions in their privacy policy. The first step is knowing where your systems make them.",
       image: { src: "/site-images/photos/office-analytics-overlay.png", alt: "Hands reviewing printed charts and a tablet showing analytics" },

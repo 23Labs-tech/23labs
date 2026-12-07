@@ -22,6 +22,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About 23Labs"
         title="A practical technology partner for the way your business actually works."
+        highlight="practical technology partner"
         body="23Labs serves clients across Australia and New Zealand remotely from Melbourne. We design and build business automation, custom software and connected systems for those clients."
       />
 

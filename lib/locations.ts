@@ -17,6 +17,8 @@ export type LocationPage = {
   heroEyebrow: string;
   /** Exact, page-specific H1 text. Never derive this from a city-swapped template. */
   heroTitle: string;
+  /** Phrase inside `heroTitle` shown in the accent blue. */
+  heroHighlight?: string;
   heroLead: string;
   introHeading: string;
   introBody: string;
@@ -167,6 +169,7 @@ export const locationPages: LocationPage[] = [
       "23Labs is a Melbourne automation and software studio, working on-site and remotely with Melbourne and Victorian businesses on automation, integrations and custom software.",
     heroEyebrow: "Melbourne, Victoria",
     heroTitle: "Melbourne businesses deserve systems that make work easier.",
+    heroHighlight: "systems that make work easier",
     heroLead:
       "23Labs is based here. Most of our discovery sessions and project work happen in person or on a call with Melbourne and Victorian businesses, working against the systems your team already runs on.",
     introHeading: "Our home market",
@@ -192,6 +195,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Brisbane logistics and field service businesses connect the job-to-invoice handoff, delivered remotely with on-site collaboration by arrangement.",
     heroEyebrow: "Brisbane, Queensland",
     heroTitle: "Make daily operations easier for growing Brisbane teams.",
+    heroHighlight: "growing Brisbane teams",
     heroLead:
       "We work with Brisbane logistics and field service businesses to connect the handoff from job to invoice, so a completed job doesn't sit waiting for someone to notice it before it can be billed.",
     introHeading: "The job-to-invoice gap",
@@ -217,6 +221,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps multi-team Sydney businesses and professional services firms connect their systems, delivered remotely from Melbourne with on-site visits by arrangement.",
     heroEyebrow: "Sydney, New South Wales",
     heroTitle: "Better-connected operations for Sydney businesses.",
+    heroHighlight: "Better-connected operations",
     heroLead:
       "We work with multi-team Sydney businesses, and with professional services firms onboarding new clients, to connect the systems different teams rely on so information doesn't have to be re-entered at every handoff.",
     introHeading: "Delivered remotely from Melbourne",
@@ -242,6 +247,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Adelaide manufacturing and fabrication businesses connect quoting, production and reporting, delivered remotely with on-site collaboration by arrangement.",
     heroEyebrow: "Adelaide, South Australia",
     heroTitle: "Take the manual steps out of Adelaide business operations.",
+    heroHighlight: "manual steps",
     heroLead:
       "We work with Adelaide manufacturers, fabricators and workshop operators to connect quoting, production and reporting, so job status and material details don't rely on a walk to the floor.",
     introHeading: "Workshop reporting that doesn't need a walk to the floor",
@@ -267,6 +273,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Perth businesses running field teams and multi-site jobs connect their systems, delivered remotely with on-site collaboration by arrangement.",
     heroEyebrow: "Perth, Western Australia",
     heroTitle: "Keep Perth operations connected as the workload grows.",
+    heroHighlight: "operations connected",
     heroLead:
       "We work with Perth businesses running field teams and jobs across multiple sites, connecting the systems that track them so growth doesn't mean more manual coordination.",
     introHeading: "Built around how the work actually spreads out",
@@ -292,6 +299,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Auckland recruitment and client-facing businesses connect onboarding and intake systems, delivered remotely from Melbourne in New Zealand business hours.",
     heroEyebrow: "Auckland, New Zealand",
     heroTitle: "Connected workflows for growing Auckland businesses.",
+    heroHighlight: "Connected workflows",
     heroLead:
       "We work with Auckland recruitment and client-facing businesses to connect the systems behind onboarding and intake, so the same information doesn't get typed into each one separately.",
     introHeading: "Published New Zealand work",
@@ -317,6 +325,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Wellington professional services firms automate client onboarding and reporting, with privacy-aware workflows built in from the start.",
     heroEyebrow: "Wellington, New Zealand",
     heroTitle: "Less repetitive admin for Wellington teams.",
+    heroHighlight: "Less repetitive admin",
     heroLead:
       "We work with Wellington professional services firms to automate the admin around client onboarding, proposals and reporting, with privacy and information handling built into the design, not added afterwards.",
     introHeading: "Privacy-aware by design",
@@ -342,6 +351,7 @@ export const locationPages: LocationPage[] = [
       "23Labs helps Christchurch field service and fabrication businesses connect job completion with invoicing, delivered remotely from Melbourne in New Zealand business hours.",
     heroEyebrow: "Christchurch, New Zealand",
     heroTitle: "Make Christchurch operations easier to manage.",
+    heroHighlight: "easier to manage",
     heroLead:
       "We work with Christchurch field service and fabrication businesses to connect job completion with invoicing, so finished work doesn't sit waiting on a phone call before it can be billed.",
     introHeading: "From job completion to invoice",

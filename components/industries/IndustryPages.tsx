@@ -1,3 +1,4 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 import Link from "next/link";
 import { CheckIcon, IndustryIcon } from "@/components/industries/IndustryIcon";
 import { IndustryProblemSection } from "@/components/industries/IndustryProblemSection";
@@ -28,8 +29,7 @@ type SplitHeadingProps = {
 function SplitHeading({ title, highlight, after }: SplitHeadingProps) {
   return (
     <>
-      {title}
-      {highlight ? <span className="em">{highlight}</span> : null}
+      <HighlightedTitle title={title} highlight={highlight} />
       {after}
     </>
   );
@@ -332,7 +332,8 @@ export function IndustryDetailPage({ industry }: { industry: IndustryPageData })
     <>
       <DetailPageHero
         eyebrow="Industries"
-        title={`${industry.hero.title}${industry.hero.highlight}`}
+        title={industry.hero.title}
+        highlight={industry.hero.highlight}
         subheading={industry.hero.subheading}
         description={industry.hero.lead}
         primaryCta={{ label: industry.hero.ctaLabel ?? "Start a conversation", href: "/contact" }}

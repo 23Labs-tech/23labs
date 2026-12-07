@@ -73,6 +73,7 @@ export default function TechnologiesPage() {
       <PageHero
         eyebrow="Technologies"
         title="Connect the tools your business already uses."
+        highlight="the tools your business already uses"
         body="How we evaluate whether two systems can realistically be connected, and what that connection would actually look like."
       />
 

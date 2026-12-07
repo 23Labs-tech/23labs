@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseStudyGrid } from "@/components/work/CaseStudyGrid";
+import { CaseStudyGrid, CaseStudyHero } from "@/components/work/CaseStudyGrid";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { BreadcrumbJsonLd } from "@/components/site/BreadcrumbJsonLd";
 import { createMetadata } from "@/lib/seo";
@@ -15,6 +15,7 @@ export const metadata: Metadata = createMetadata({
 export default function WorkPage() {
   return (
     <>
+      <CaseStudyHero />
       <section className="sec cs-sec">
         <CaseStudyGrid />
       </section>

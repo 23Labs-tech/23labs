@@ -43,6 +43,7 @@ export function ServiceLandingPage({ service }: { service: ServiceLandingPageDat
       <DetailPageHero
         eyebrow="Services"
         title={service.hero.title}
+        highlight={service.hero.highlight}
         subheading={service.hero.subheading}
         description={service.hero.lead}
         primaryCta={{ label: service.hero.ctaLabel, href: contactHref }}

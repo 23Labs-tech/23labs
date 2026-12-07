@@ -4577,3 +4577,70 @@ a.proof-link .work-link {
     transition: none !important;
   }
 }
+
+/* ---------- Consistent page openings ----------
+ * Every page now opens the same way as the service, industry and contact
+ * pages (.detail-hero): a centred band on --paper-2 with an uppercase
+ * eyebrow, an H1 with one .em accent phrase, the lead, then the CTA pair.
+ * These rules bring the older hero variants (.page-hero, .svc-hero, the
+ * homepage hero and the .hero-badge eyebrow) into line with that.
+ */
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--eyebrow-color);
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.hero-badge::before {
+  content: none;
+}
+
+.page-hero,
+.services-hero,
+.work-hero,
+.blog-hero,
+.industry-hero {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: var(--paper-2);
+  text-align: center;
+}
+
+.page-hero h1 {
+  margin: 0 auto 16px;
+}
+
+.page-hero .lead,
+.page-hero .lead-2 {
+  margin-inline: auto;
+}
+
+.page-hero .hero-sub {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+
+.page-hero .cs-count {
+  margin-top: 24px;
+  padding-bottom: 0;
+}
+
+.page-hero + .sec,
+.page-hero + .sec.no-top {
+  padding-top: clamp(64px, 6vw, 96px);
+}
+
+.svc-hero {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: var(--paper-2);
+}
+
+.home-hero {
+  border-bottom: 1px solid var(--home-line);
+}

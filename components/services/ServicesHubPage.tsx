@@ -1,3 +1,4 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ServiceCardsGrid } from "@/components/sections/ServiceCardsGrid";
@@ -20,8 +21,7 @@ export function ServicesHubPage() {
         <div className="hero-wide reveal in">
           <div className="hero-badge">{servicesHub.hero.eyebrow}</div>
           <h1>
-            {servicesHub.hero.title}
-            {servicesHub.hero.highlight ? <span className="em">{servicesHub.hero.highlight}</span> : null}
+            <HighlightedTitle title={servicesHub.hero.title} highlight={servicesHub.hero.highlight} />
           </h1>
           <p className="lead">{servicesHub.hero.lead}</p>
           <p className="lead-2">{servicesHub.hero.lead2}</p>

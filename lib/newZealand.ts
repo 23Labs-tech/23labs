@@ -13,7 +13,7 @@ export const newZealandPage = {
   hero: {
     eyebrow: "New Zealand",
     title: "Practical software and automation for New Zealand businesses.",
-    highlight: "",
+    highlight: "Practical software and automation",
     subheading: "Remote delivery from Melbourne, in New Zealand business hours.",
     lead:
       "23Labs is a Melbourne software and automation studio. We work with growing service businesses in New Zealand remotely: video calls, booked during the New Zealand working day, for the same services we offer in Australia.",

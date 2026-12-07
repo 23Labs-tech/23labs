@@ -155,7 +155,7 @@ export const industryOverview = {
   hero: {
     eyebrow: "Industries",
     title: "Built around your operations, not a generic template.",
-    highlight: "",
+    highlight: "your operations",
     lead:
       "Every industry has its own messy workflows, admin bottlenecks and disconnected systems. We build practical software and automation solutions that fit the way your business actually works.",
     lead2:
@@ -291,7 +291,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Construction",
       title: "Keep construction projects moving when the paperwork piles up.",
-      highlight: "",
+      highlight: "construction projects moving",
       subheading: "Projects and compliance that stay on track without extra admin.",
       lead:
         "Automate repetitive admin, connect disconnected project systems and build software around the way your sites actually run.",
@@ -472,7 +472,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Allied Health",
       title: "Less administration for practice teams. More time for patient care.",
-      highlight: "",
+      highlight: "patient care",
       subheading: "Clinics that run on less admin and steadier scheduling.",
       lead:
         "Automate repetitive admin, simplify scheduling and connect the systems your clinic team already uses.",
@@ -650,7 +650,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Real Estate",
       title: "From property enquiry to the right person, without the chasing.",
-      highlight: "",
+      highlight: "the right person",
       subheading: "Enquiries and maintenance requests that follow up themselves.",
       lead:
         "Automate repetitive admin, respond to enquiries faster and connect the systems your agency already relies on.",
@@ -841,7 +841,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Trades & Field Services",
       title: "More jobs completed. Less time chasing the paperwork.",
-      highlight: "",
+      highlight: "More jobs completed.",
       subheading: "Jobs that move from quote to invoice without the paperwork trailing behind.",
       lead:
         "Respond to leads faster, reduce admin and build software around the way your jobs actually get done.",
@@ -1019,7 +1019,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Manufacturing & Fabrication",
       title: "Less chasing across the workshop. Clearer production workflows.",
-      highlight: "",
+      highlight: "Clearer production workflows.",
       subheading: "Jobs that move from quote to production without the paper trail going missing.",
       lead:
         "Automate repetitive admin, connect disconnected production and accounting systems, and build software around the way your workshop actually runs.",
@@ -1189,7 +1189,7 @@ export const industryPages: IndustryPage[] = [
     hero: {
       eyebrow: "Industries / Property Maintenance",
       title: "Keep maintenance jobs moving without constant follow-up.",
-      highlight: "",
+      highlight: "maintenance jobs moving",
       subheading: "For maintenance managers and contractors, not property sales.",
       lead:
         "Automate repetitive admin, connect the systems your maintenance team already uses, and keep jobs moving from request to completion without someone chasing every step.",

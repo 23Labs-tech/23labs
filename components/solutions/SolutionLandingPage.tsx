@@ -1,3 +1,4 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -40,7 +41,9 @@ export function SolutionLandingPage({ solution }: { solution: SolutionPage }) {
         <div className="hero-wide svc-hero-in">
           <div className="reveal in svc-hero-copy">
             <div className="hero-badge">{solution.hero.eyebrow}</div>
-            <h1>{solution.hero.title}</h1>
+            <h1>
+              <HighlightedTitle title={solution.hero.title} highlight={solution.hero.highlight} />
+            </h1>
             <p className="lead">{solution.hero.lead}</p>
             <div className="hero-actions">
               <ButtonLink href="/contact#enquiry">{solution.cta.label}</ButtonLink>

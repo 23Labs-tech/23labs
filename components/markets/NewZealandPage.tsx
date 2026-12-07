@@ -1,3 +1,4 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -35,8 +36,7 @@ export function NewZealandPage() {
           <div className="reveal in svc-hero-copy">
             <div className="mono">{newZealandPage.hero.eyebrow}</div>
             <h1>
-              {newZealandPage.hero.title}
-              {newZealandPage.hero.highlight ? <span className="em">{newZealandPage.hero.highlight}</span> : null}
+              <HighlightedTitle title={newZealandPage.hero.title} highlight={newZealandPage.hero.highlight} />
             </h1>
             <p className="hero-sub">{newZealandPage.hero.subheading}</p>
             <p className="lead">{newZealandPage.hero.lead}</p>

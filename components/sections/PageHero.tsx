@@ -1,3 +1,5 @@
+import { HighlightedTitle } from "@/components/ui/HighlightedTitle";
+
 type PageHeroProps = {
   eyebrow: string;
   title: string;
@@ -14,8 +16,7 @@ export function PageHero({ eyebrow, title, highlight, body, className }: PageHer
       <div className="hero-wide reveal in">
         <div className="hero-badge">{eyebrow}</div>
         <h1>
-          {title}
-          {highlight ? <span className="em">{highlight}</span> : null}
+          <HighlightedTitle title={title} highlight={highlight} />
         </h1>
         <p className="lead">{body}</p>
       </div>

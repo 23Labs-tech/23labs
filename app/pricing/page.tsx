@@ -123,7 +123,7 @@ export default function PricingPage() {
 
       <section className="sec">
         <div className="wrap">
-          <div className="text-block reveal">
+          <div className="text-block text-block-center reveal">
             <p>
               Want a rough sense of what a repetitive task is costing your team before you ask for a quote?
               Try the <Link href="/tools/automation-savings-calculator">automation savings calculator</Link>.

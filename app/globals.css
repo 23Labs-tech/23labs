@@ -4644,3 +4644,214 @@ a.proof-link .work-link {
 .home-hero {
   border-bottom: 1px solid var(--home-line);
 }
+
+/* ---------- Light motion ----------
+ * Kept small on purpose: the hero copy rises in once on load, section blocks
+ * fade up as they scroll into view (see RevealObserver), grid cards follow
+ * one after another, and cards and buttons react on hover. The H1 only moves,
+ * it never starts hidden, so it is painted straight away for search engines
+ * and page-speed scores. All of it is switched off for reduced-motion users.
+ */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero)
+  :is(.mono, .hero-badge, .lead, .hero-actions, .hero-sub, .cs-count, .svc-hero-media, .contact-hero-note) {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) h1 {
+  animation: hero-settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) :is(.mono, .hero-badge) {
+  animation-delay: 0s;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) h1 {
+  animation-delay: 0.05s;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) :is(.lead, .hero-sub, .contact-hero-note) {
+  animation-delay: 0.15s;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) :is(.hero-actions, .cs-count) {
+  animation-delay: 0.25s;
+}
+
+header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) .svc-hero-media {
+  animation-delay: 0.2s;
+}
+
+/* Grids: the container stays put and its cards come in one by one. */
+.reveal.reveal-grid {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-grid > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.25s;
+}
+
+.reveal-grid.in > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-grid.in > :nth-child(2) { transition-delay: 0.06s, 0.06s, 0s; }
+.reveal-grid.in > :nth-child(3) { transition-delay: 0.12s, 0.12s, 0s; }
+.reveal-grid.in > :nth-child(4) { transition-delay: 0.18s, 0.18s, 0s; }
+.reveal-grid.in > :nth-child(5) { transition-delay: 0.24s, 0.24s, 0s; }
+.reveal-grid.in > :nth-child(6) { transition-delay: 0.3s, 0.3s, 0s; }
+.reveal-grid.in > :nth-child(n + 7) { transition-delay: 0.36s, 0.36s, 0s; }
+
+/* Cards: a soft tint plus a blue line that draws across the top. */
+:is(.problem-card, .usecase-card, .home-cell, .service-card, .proc-card, .workflow-card, .industry-card-link) {
+  position: relative;
+}
+
+:is(.problem-card, .usecase-card, .home-cell, .service-card, .proc-card, .workflow-card, .industry-card-link)::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  :is(.problem-card, .usecase-card, .home-cell, .proc-card, .workflow-card):hover {
+    background: var(--paper-2);
+  }
+
+  :is(.problem-card, .usecase-card, .home-cell, .service-card, .proc-card, .workflow-card, .industry-card-link):hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Buttons: a small lift, and any trailing arrow nudges forward. */
+  .btn {
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn svg {
+    transition: transform 0.2s;
+  }
+
+  .btn:hover svg:last-child {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header:is(.detail-hero, .page-hero, .svc-hero, .contact-hero) * {
+    animation: none !important;
+  }
+
+  .reveal-grid > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:hover svg:last-child {
+    transform: none;
+  }
+}
+
+/* ---------- Layout tidy-ups ---------- */
+
+/* Card grids never end on a half-empty row: the last card stretches to fill
+ * the gap, the same rule .usecase-grid already uses. */
+@media (min-width: 901px) {
+  .problem-grid > .problem-card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .problem-grid > .problem-card:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
+  /* Three related services sit in one row instead of two plus a wide one. */
+  .related-links:has(> .related-link:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .related-links:has(> .related-link:nth-child(3):last-child) > .related-link:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .problem-grid > .problem-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Footer: brand plus all five link columns fit on one row on desktop, so
+ * "Connect" no longer drops onto a row of its own. */
+@media (min-width: 1101px) {
+  .foot-in {
+    grid-template-columns: 1.4fr repeat(5, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .foot-in {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .foot-in {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 20px;
+  }
+
+  .foot-in > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A one-line pointer between sections reads as a centred note, not stray body text. */
+.text-block-center {
+  margin-inline: auto;
+  text-align: center;
+}
